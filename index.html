@@ -99,36 +99,105 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');if(b.dataset.page==='ready')showReady()}));
 const formations=['4-3-3 A','4-3-3 B','4-4-2 A','4-4-2 B','4-5-1','4-2-3-1','5-3-2','5-2-3 A','5-2-3 B','5-4-1','3-4-3 A','3-4-3 B','3-5-2'];
 function counterFor(o,venue,diff,strong){
- let f,why,style,mark='Alan markajı',off='Kapalı';
- if(['4-3-3 A','4-3-3 B','3-4-3 A','3-4-3 B','5-2-3 A','5-2-3 B'].includes(o)){f='4-5-1';why='Rakibin hücum hattı kalabalık. Beşli orta saha ile merkezde sayısal denge kurup boşlukları daraltmayı hedefliyoruz.';style='Kontra atak';}
- else if(['4-5-1','4-2-3-1','5-3-2','5-4-1','3-5-2'].includes(o)){f='4-3-3 A';why='Rakip merkezde kalabalık veya geride bekleyen bir yapı kullanıyor. Üç forvetle savunma hattını genişletip kanatlardan baskı kurmayı hedefliyoruz.';style='Kanatları kullan';}
- else {f='4-3-3 A';why='Rakibin dengeli dizilişine karşı hücum genişliği ve orta saha desteğiyle baskı kurmayı hedefliyoruz.';style='Kanatları kullan';}
- if(strong==='mid' && f==='4-3-3 A'){f='4-4-2 B';why+=' Orta saha gücün yüksek olduğu için iki forvetli 4-4-2 B de değerlendirilebilir.';}
- if(strong==='def' || diff<=-9){f='4-5-1';style='Kontra atak';why='Rakibe göre daha zayıf olduğumuz için önce savunma güvenliği ve hızlı çıkış tercih ediyoruz. '+why;}
- if(strong==='attack' && diff>=5 && venue==='home'){f='4-3-3 A';style='Kanatları kullan';}
- let pressure=diff>=8?78:diff>=2?72:diff>=-4?65:57;
- let styleVal=diff>=8?72:diff>=2?63:diff>=-4?48:35;
- let tempo=diff>=8?78:diff>=2?72:diff>=-4?65:58;
- if(venue==='away'){pressure-=7;styleVal-=6;tempo-=3;why+=' Deplasmanda risk azaltılarak baskı ve stil biraz düşürüldü.'}
- else {pressure+=3;styleVal+=4;why+=' İç sahada taraftar avantajıyla daha cesur başlangıç yapıyoruz.'}
- if(style==='Kontra atak'){styleVal=Math.min(styleVal,43);tempo=Math.max(tempo,68)}
- if(o==='4-5-1'||o==='5-4-1'){off='Kapalı';}
+ // Rakip dizilişine göre alternatif karşılıklar: tek ve değişmez bir eşleşme yoktur.
+ const matchups={
+  '4-3-3 A':[
+   {f:'4-5-1',s:'Kontra atak',why:'Rakibin üç forvetine karşı orta sahayı beşleyip savunma önündeki alanı kapatıyoruz.'},
+   {f:'4-2-3-1',s:'Paslı oyun',why:'İki ön libero ile merkezde güvenlik sağlıyor, tek santrfor arkasındaki üçlüyle boşluk arıyoruz.'}
+  ],
+  '4-3-3 B':[
+   {f:'4-5-1',s:'Kontra atak',why:'Rakibin merkezdeki ön liberosu ve hücum üçlüsüne karşı orta sahayı kalabalık tutuyoruz.'},
+   {f:'5-3-2',s:'Kontra atak',why:'Kanat hücumlarına karşı beşli savunmayla alanı daraltıp iki forvetle çıkıyoruz.'}
+  ],
+  '4-4-2 A':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'İki rakip forvetin arkasındaki orta saha hattını kanat genişliğiyle açmayı hedefliyoruz.'},
+   {f:'4-2-3-1',s:'Paslı oyun',why:'İki ön libero ile rakibin iki forvetine karşı savunma dengesini koruyoruz.'}
+  ],
+  '4-4-2 B':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Üç forvetle rakibin dörtlü savunmasını genişletip kenarlarda üstünlük arıyoruz.'},
+   {f:'3-5-2',s:'Paslı oyun',why:'Beş orta saha oyuncusuyla merkezde sayısal üstünlük kurmaya çalışıyoruz.'}
+  ],
+  '4-5-1':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Tek forvetli rakip yapısına karşı hücum hattını üç oyuncuyla genişletiyoruz.'},
+   {f:'4-4-2 A',s:'Paslı oyun',why:'İki forvetle rakibin tek santrforlu savunma kurgusuna daha fazla hücum tehdidi veriyoruz.'}
+  ],
+  '4-2-3-1':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Rakibin iki ön liberosunu merkezde tutup kanatlarda boşluk oluşturmayı hedefliyoruz.'},
+   {f:'4-4-2 A',s:'Paslı oyun',why:'İki forvetle rakibin tek santrforlu yapısına karşı hücum eşleşmesi kuruyoruz.'}
+  ],
+  '5-3-2':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Beşli savunmayı yatayda genişletmek için kanat hücumları ve üç forvet kullanıyoruz.'},
+   {f:'3-4-3 A',s:'Kanatları kullan',why:'Üç forvetle rakibin beşli savunmasının kenarındaki alanları zorlamayı amaçlıyoruz.'}
+  ],
+  '5-2-3 A':[
+   {f:'4-4-2 B',s:'Paslı oyun',why:'Rakibin iki merkez orta sahasına karşı orta sahada dört oyuncuyla denge kuruyoruz.'},
+   {f:'4-5-1',s:'Kontra atak',why:'Rakibin üç forvetine karşı beşli orta saha ile alanı daraltıp geçiş hücumu arıyoruz.'}
+  ],
+  '5-2-3 B':[
+   {f:'4-5-1',s:'Kontra atak',why:'Üç hücum oyuncusuna karşı merkezde kalabalıklaşıp savunma arkasına hızlı çıkıyoruz.'},
+   {f:'5-3-2',s:'Kontra atak',why:'Savunma güvenliğini koruyup iki forvetle rakibin kanat beklerinin arkasına koşu arıyoruz.'}
+  ],
+  '5-4-1':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Kapalı beşli savunmayı genişletmek ve hücumda daha fazla oyuncuyla baskı kurmak istiyoruz.'},
+   {f:'3-4-3 A',s:'Kanatları kullan',why:'Üç forvetle rakibin savunma hattını yatayda zorlayıp kenar boşluklarına yöneliyoruz.'}
+  ],
+  '3-4-3 A':[
+   {f:'4-5-1',s:'Kontra atak',why:'Rakibin üç forvetine karşı dört savunmacı ve beş orta sahayla merkez güvenliğini artırıyoruz.'},
+   {f:'5-3-2',s:'Kontra atak',why:'Üç forvetli rakibe karşı beşli savunma kullanıp iki forvetle hızlı çıkış arıyoruz.'}
+  ],
+  '3-4-3 B':[
+   {f:'4-5-1',s:'Kontra atak',why:'Rakibin hücum yoğunluğunu beşli orta saha ve dengeli savunmayla karşılamayı hedefliyoruz.'},
+   {f:'4-2-3-1',s:'Paslı oyun',why:'İki ön libero ile merkezde koruma sağlayıp rakibin üçlü savunmasının yanlarını kullanıyoruz.'}
+  ],
+  '3-5-2':[
+   {f:'4-3-3 A',s:'Kanatları kullan',why:'Rakibin beşli orta sahasını kanat genişliğiyle açıp üç forvetle savunma hattını geriye itiyoruz.'},
+   {f:'4-4-2 A',s:'Paslı oyun',why:'Dört orta saha ile merkez mücadelesini dengeliyor, iki forvetle savunma arkasını zorluyoruz.'}
+  ]
+ };
+ let options=matchups[o]||matchups['4-4-2 A'];
+ // Güç farkı ve saha, seçeneği değiştirir; 4-3-3 A artık varsayılan değildir.
+ let pick=0;
+ if(diff<=-7) pick=options.findIndex(x=>['4-5-1','5-3-2','4-2-3-1'].includes(x.f));
+ else if(diff>=7 && venue==='home') pick=options.findIndex(x=>['4-3-3 A','3-4-3 A','4-4-2 A'].includes(x.f));
+ else if(venue==='away') pick=options.length>1?1:0;
+ if(pick<0)pick=0;
+ let chosen={...options[pick]};
+ if(strong==='mid' && ['4-5-1','4-3-3 A'].includes(chosen.f)){
+   const alt=options.find(x=>x.f==='4-4-2 B'||x.f==='3-5-2');
+   if(alt)chosen={...alt,why:alt.why+' Orta saha gücün yüksek olduğu için bu alternatif öne alındı.'};
+ }
+ if(strong==='def' && !['4-5-1','5-3-2'].includes(chosen.f)){
+   const alt=options.find(x=>x.f==='4-5-1'||x.f==='5-3-2');
+   if(alt)chosen={...alt,why:alt.why+' Savunma hattın güçlü olduğu için daha temkinli seçenek tercih edildi.'};
+ }
+ let f=chosen.f,style=chosen.s,why=chosen.why;
+ let pressure=diff>=8?76:diff>=2?69:diff>=-4?62:54;
+ let styleVal=diff>=8?70:diff>=2?60:diff>=-4?48:36;
+ let tempo=diff>=8?76:diff>=2?69:diff>=-4?64:57;
+ if(venue==='away'){pressure-=8;styleVal-=7;tempo-=4;why+=' Deplasman nedeniyle baskı ve hücum riski azaltıldı.'}
+ else {pressure+=3;styleVal+=3;why+=' İç sahada baskı bir miktar artırıldı.'}
+ if(['Kontra atak','Uzun toplar'].includes(style)){styleVal=Math.min(styleVal,45);tempo=Math.max(tempo,68)}
+ if(style==='Paslı oyun'){tempo=Math.min(tempo,72)}
+ let mark='Alan markajı',off='Kapalı';
+ if(['4-3-3 A','4-4-2 A','3-4-3 A'].includes(f) && diff>=4 && venue==='home')off='Açık';
  const ref=document.querySelector('input[name="ref"]:checked').value;
- let tackle='Normal';let refText='';
- if(ref==='red'){tackle='Dikkatli';pressure-=3;refText='Kırmızı hakem: kart riski yüksek kabul edilerek dikkatli müdahale seçildi.'}
- if(ref==='blue'){tackle='Normal';refText='Mavi hakem: normal müdahale önerildi.'}
- if(ref==='yellow'){tackle='Normal';refText='Sarı hakem: kontrollü ve normal müdahale önerildi.'}
- if(ref==='green'){tackle='Agresif';refText='Yeşil hakem: agresif müdahale düşünülebilir; oyuncuların kart ve sakatlık riskini yine de takip et.'}
- if(diff>=10 && venue==='home' && ref!=='red')pressure+=3;
+ let tackle='Normal',refText='';
+ if(ref==='red'){tackle='Dikkatli';pressure-=3;refText='Kırmızı hakem: temkinli müdahale seçildi.'}
+ if(ref==='blue'){tackle='Normal';refText='Mavi hakem: normal müdahale seçildi.'}
+ if(ref==='yellow'){tackle='Normal';refText='Sarı hakem: kontrollü müdahale seçildi.'}
+ if(ref==='green'){tackle='Agresif';refText='Yeşil hakem: agresif müdahale düşünülebilir; kart riskini takip et.'}
  pressure=Math.max(35,Math.min(90,pressure));styleVal=Math.max(25,Math.min(85,styleVal));tempo=Math.max(40,Math.min(90,tempo));
- let roles=f.startsWith('4-5-1')?['Forvet: Hücumda kal','Orta saha: Defansa yardım et','Defans: Geride kal']:['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
- if(f==='4-4-2 B')roles=['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
+ let roles;
+ if(f==='4-5-1'||f==='5-3-2'||f==='5-4-1')roles=['Forvet: Hücumda kal','Orta saha: Defansa yardım et','Defans: Geride kal'];
+ else if(f==='4-2-3-1')roles=['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
+ else if(f==='3-4-3 A'||f==='3-4-3 B')roles=['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
+ else roles=['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
  return {f,why,style,pressure,styleVal,tempo,mark,off,tackle,refText,roles};
 }
 $('make').onclick=()=>{
  const o=$('opp').value,venue=$('venue').value,ours=+$('ours').value||90,theirs=+$('theirs').value||90,diff=ours-theirs;
  const r=counterFor(o,venue,diff,$('strength').value);
- $('output').innerHTML=`<div class="result"><h2>Önerilen karşı taktik</h2><div class="pill">Rakip: ${o}</div><div class="pill">Bizim dizilişimiz: ${r.f}</div><div class="pill">${venue==='home'?'Ev sahibi':'Deplasman'}</div><div class="statgrid"><div class="stat"><b>${r.pressure}</b><span>BASKI</span></div><div class="stat"><b>${r.styleVal}</b><span>STİL</span></div><div class="stat"><b>${r.tempo}</b><span>TEMPO</span></div></div><h3>Oyun planı: ${r.style}</h3><p>${r.why}</p><h3>Diğer ayarlar</h3><p>Markaj: <b>${r.mark}</b> • Ofsayt: <b>${r.off}</b> • Müdahale: <b>${r.tackle}</b></p><p>${r.refText}</p><h3>Oyuncu görevleri</h3><ul>${r.roles.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="small">Bu öneri kadro ortalamaları ve seçtiğin koşullara göre hazırlanmış başlangıç planıdır. OSM maç motorunda kesin galibiyet garantisi yoktur.</p></div>`;
+ $('output').innerHTML=`<div class="result"><h2>Önerilen karşı taktik</h2><div class="pill">Rakip: ${o}</div><div class="pill">Bizim dizilişimiz: ${r.f}</div><div class="pill">${venue==='home'?'Ev sahibi':'Deplasman'}</div><div class="statgrid"><div class="stat"><b>${r.pressure}</b><span>BASKI</span></div><div class="stat"><b>${r.styleVal}</b><span>STİL</span></div><div class="stat"><b>${r.tempo}</b><span>TEMPO</span></div></div><h3>Oyun planı: ${r.style}</h3><p>${r.why}</p><h3>Diğer ayarlar</h3><p>Markaj: <b>${r.mark}</b> • Ofsayt: <b>${r.off}</b> • Müdahale: <b>${r.tackle}</b></p><p>${r.refText}</p><h3>Oyuncu görevleri</h3><ul>${r.roles.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="small">Bu öneri rakip dizilişi, güç farkı, saha ve hakem seçimine göre oluşturulmuş başlangıç planıdır. OSM maç motorunda kesin galibiyet garantisi yoktur.</p></div>`;
 };
 function showReady(){
  const v=$('readyVenue').value,g=$('readyGoal').value,away=v==='away';

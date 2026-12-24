@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSM DRİPKİNG TACTICS</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#141c2d;--line:#283650;--gold:#f5b942;--muted:#aab6ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17243c,#090d18 55%);font:16px system-ui;color:#f5f7fb}
+main{max-width:760px;margin:auto;padding:22px 16px 50px}.brand{text-align:center;padding:22px 10px}
+.brand small{color:var(--gold);letter-spacing:3px;font-weight:800}.brand h1{margin:8px 0;font-size:clamp(27px,6vw,42px)}.brand p{color:var(--muted);margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 12px 35px #0005}
+h2{font-size:19px;margin:0 0 15px;color:var(--gold)}label{display:block;color:#d8e0ed;font-size:14px;margin:12px 0 6px}
+select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #394966;background:#0c1424;color:white;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(90deg,#f5b942,#e88924);color:#1b1720;font-weight:900;font-size:16px;margin-top:16px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#0c1424;border:1px solid var(--line);padding:15px 8px;border-radius:13px;text-align:center}.metric strong{display:block;font-size:32px;color:var(--gold)}.metric span{font-size:12px;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.recommend{font-size:17px;line-height:1.7}.status{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.results{gap:6px}.metric strong{font-size:27px}}
+</style>
+</head>
+<body><main>
+<header class="brand"><small>OSM DRİPKİNG EKİBİ SUNAR</small><h1>⚽ OSM DRİPKİNG TACTICS</h1><p>Rakibine göre taktiğini belirle.</p></header>
+<section class="panel">
+<h2>MAÇ BİLGİLERİ</h2>
+<div class="grid">
+<div><label for="formation">Rakip dizilişi</label><select id="formation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-2</option><option>5-4-1</option><option>3-4-3 A</option><option>3-4-3 B</option><option>3-5-2</option></select></div>
+<div><label for="venue">Maç sahası</label><select id="venue"><option value="home">Ev sahibi</option><option value="away">Deplasman</option></select></div>
+<div><label for="strength">Rakip takım gücü</label><input id="strength" type="number" min="1" max="150" value="90"></div>
+<div><label for="referee">Hakem</label><select id="referee"><option value="green">Yeşil (hoşgörülü)</option><option value="orange">Turuncu (normal)</option><option value="red">Kırmızı (sert)</option></select></div>
+</div>
+<button class="btn" id="analyze">TAKTİĞİ HESAPLA</button>
+</section>
+<section class="panel" id="output" hidden>
+<h2>ÖNERİLEN TAKTİK</h2>
+<div class="results">
+<div class="metric"><strong id="pressure">70</strong><span>BASKI</span></div>
+<div class="metric"><strong id="style">65</strong><span>STİL</span></div>
+<div class="metric"><strong id="tempo">75</strong><span>TEMPO</span></div>
+</div>
+<p class="recommend" id="details"></p>
+<p class="note">Bu öneri taktik analiz desteğidir; maç sonucu garanti etmez. Kadro gücü, kondisyon ve oyuncu mevkileri de önemlidir.</p>
+</section>
+<p class="status" id="status">Taktik verileri yükleniyor…</p>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+let remoteRules=null;
+try{
+ const app=initializeApp(firebaseConfig), db=getFirestore(app);
+ const snap=await getDoc(doc(db,"publicConfig","tactics"));
+ if(snap.exists()) remoteRules=snap.data();
+ document.getElementById("status").textContent=snap.exists()?"Güncel taktik verileri yüklendi.":"Varsayılan taktikler kullanılıyor.";
+}catch(e){document.getElementById("status").textContent="Çevrim içi ayarlar alınamadı; varsayılan taktikler kullanılıyor.";}
+function baseRule(formation,venue,strength,referee){
+ let p=70,s=65,t=75,style="Kanatları kullan",mark="Alan markajı",offside="Hayır",aggression="Normal";
+ if(["5-3-2","5-2-3 A","5-2-3 B","5-4-1"].includes(formation)){style="Kaleyi görünce vur";p=68;s=58;t=72;}
+ if(["4-5-1","4-2-3-1"].includes(formation)){style="Paslı oyun";p=66;s=62;t=70;}
+ if(venue==="home"){p+=3;s+=2;}else{p-=4;s-=3;t-=2;}
+ if(strength>100){p-=5;s-=4;t-=3;}else if(strength<80){p+=3;s+=3;}
+ if(referee==="red"){p=Math.min(p,65);aggression="Dikkatli";}else if(referee==="green"){aggression="Agresif";}
+ p=Math.max(40,Math.min(85,p));s=Math.max(40,Math.min(85,s));t=Math.max(40,Math.min(90,t));
+ return {pressure:p,styleValue:s,tempo:t,style,mark,offside,aggression};
+}
+document.getElementById("analyze").addEventListener("click",()=>{
+ const f=document.getElementById("formation").value,v=document.getElementById("venue").value;
+ const strength=Math.max(1,Number(document.getElementById("strength").value)||90),r=document.getElementById("referee").value;
+ let x=baseRule(f,v,strength,r);
+ // Admin values can optionally override the default recommendation.
+ const key=f.replaceAll("-","").replaceAll(" ","").toLowerCase();
+ const custom=remoteRules?.formations?.[key];
+ if(custom){x={...x,...custom};}
+ document.getElementById("pressure").textContent=x.pressure??x.baski??70;
+ document.getElementById("style").textContent=x.styleValue??x.stilSayisi??65;
+ document.getElementById("tempo").textContent=x.tempo??75;
+ document.getElementById("details").innerHTML=`<b>Hücum:</b> ${x.style||"Kanatları kullan"}<br><b>Markaj:</b> ${x.mark||"Alan markajı"}<br><b>Ofsayt taktiği:</b> ${x.offside||"Hayır"}<br><b>Müdahale:</b> ${x.aggression||"Normal"}<br><b>Rakip dizilişi:</b> ${f} · <b>Saha:</b> ${v==="home"?"Ev sahibi":"Deplasman"}`;
+ document.getElementById("output").hidden=false;
+});
+</script></body></html>

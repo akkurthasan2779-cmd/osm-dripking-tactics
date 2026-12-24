@@ -1,103 +1,144 @@
 <!doctype html>
-<html lang="tr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>OSM DRİPKİNG TACTICS</title>
 <style>
-:root{color-scheme:dark;--bg:#090e1b;--panel:#141d30;--line:#2a3a57;--gold:#f4bd4f;--muted:#aebbd0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2a48,#090e1b 58%);font:16px system-ui;color:#f7f8fb}
-main{max-width:900px;margin:auto;padding:14px 13px 45px}.brand{text-align:center;padding:22px 8px 18px}.brand small{color:var(--gold);font-weight:900;letter-spacing:2.5px}.brand h1{font-size:clamp(27px,6vw,42px);margin:7px 0}.brand p,.smallnote{color:var(--muted)}
-.panel{background:linear-gradient(145deg,#172238,#111a2b);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 32px #0005}
-h2{font-size:19px;color:var(--gold);margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-label{display:block;color:#dbe4f2;font-size:13px;font-weight:650;margin:10px 0 6px}
-select,input{width:100%;min-height:47px;background:#0b1425;border:1px solid #3a4b69;border-radius:10px;color:white;padding:11px 12px;font-size:16px}
-button{cursor:pointer}.primary{width:100%;border:0;border-radius:12px;padding:15px;margin-top:17px;background:linear-gradient(90deg,#f6c65d,#e9922f);color:#20180a;font-size:16px;font-weight:900}
-.smallnote{font-size:12px;line-height:1.55}.hidden{display:none!important}
-.refbox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.refopt{border:1px solid #40516d;border-radius:12px;padding:10px 6px;text-align:center;background:#0b1425}.refopt input{width:auto;min-height:0;accent-color:var(--gold)}.refopt span{display:block;font-weight:800;margin-top:4px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}.red{background:#e64b55}.blue{background:#438ee9}.yellow{background:#f2c340}.green{background:#38b879}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#0b1425;border:1px solid var(--line);border-radius:13px;text-align:center;padding:12px 5px}.stat b{display:block;color:var(--gold);font-size:32px}.stat span{font-size:12px;color:var(--muted)}
-.heroresult,.explain{background:#0b1425;border:1px solid #425574;border-radius:14px;padding:14px;margin:10px 0;line-height:1.62;font-size:14px}.formation{font-size:28px;font-weight:950;color:var(--gold)}.tag{display:inline-block;border:1px solid #3c5374;background:#1a2a43;color:#dce8f8;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}.explain strong{color:#f4c65f}.warn{border-color:#80652d}.status{text-align:center;color:var(--muted);font-size:12px;padding:10px}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.refbox{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main>
-<header class="brand"><small>OSM DRİPKİNG EKİBİ SUNAR</small><h1>⚽ OSM DRİPKİNG TACTICS</h1><p>Rakibe özel karşı taktik ve maç planı</p></header>
-<section class="panel"><h2>1. MAÇ BİLGİLERİ</h2>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#1b2b43;--gold:#f5bd45;--txt:#f5f7fb;--muted:#aebbd0;--line:#30415c;--green:#39c98a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#08101d,#14243b);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{padding:24px 16px 18px;text-align:center;background:#101b2c;border-bottom:1px solid var(--line)}
+.logo{font-weight:1000;letter-spacing:1.2px;color:var(--gold);font-size:25px}.sub{color:var(--muted);font-size:12px;margin-top:5px}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#0d1727;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:11px 14px;border-radius:12px;font-weight:800}
+nav button.active{background:var(--gold);color:#172033;border-color:var(--gold)}
+main{max-width:850px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 8px 24px #0003}
+h2{font-size:19px;margin:0 0 12px;color:var(--gold)}h3{font-size:16px;margin:12px 0 6px}
+p{color:var(--muted);line-height:1.5;margin:7px 0}
+label{display:block;color:var(--muted);font-size:13px;margin:11px 0 5px}
+select,input{width:100%;background:#0a1423;color:var(--txt);border:1px solid var(--line);padding:12px;border-radius:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;background:var(--gold);color:#172033;font-weight:900;padding:14px;border-radius:12px;margin-top:14px;font-size:15px}
+.result{border:1px solid #54704e;background:#10271f;border-radius:14px;padding:14px;margin-top:14px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#0b1728;border:1px solid var(--line);padding:11px;border-radius:12px;text-align:center}
+.stat b{display:block;color:var(--gold);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.pill{display:inline-block;background:#263b59;border-radius:30px;padding:5px 9px;margin:3px;font-size:12px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item b{color:var(--gold)}.small{font-size:12px;color:var(--muted)}
+.refrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.refrow label{margin:0}
+.refrow input{width:auto}.refbox{display:flex;align-items:center;gap:6px;background:#0a1423;padding:9px;border:1px solid var(--line);border-radius:10px}
+ul{padding-left:20px;color:var(--muted);line-height:1.6}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(3,1fr)}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⚽ OSM DRİPKİNG TACTICS</div><div class="sub">Rakibe göre karşı taktik • Hazır taktikler • Ev / Deplasman</div></header>
+<nav>
+<button class="active" data-page="counter">Rakibe Karşı Taktik</button>
+<button data-page="ready">Hazır Taktikler</button>
+<button data-page="guide">Taktik Rehberi</button>
+</nav>
+<main>
+<section id="counter" class="page active">
+<div class="card">
+<h2>Rakibine göre karşı taktik oluştur</h2>
+<p>Rakibin dizilişini ve maç şartlarını seç. Sistem sana kendi oynayacağın dizilişi, oyun planını ve sayısal ayarları ayrı ayrı verecek.</p>
 <div class="grid">
-<div><label for="oppFormation">Rakibin dizilişi</label><select id="oppFormation">
-<option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option selected>4-2-3-1</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1</option><option>3-4-3 A</option><option>3-4-3 B</option><option>3-5-2</option></select></div>
-<div><label for="venue">Maç nerede?</label><select id="venue"><option value="home">Ev sahibi</option><option value="away">Deplasman</option></select></div>
-<div><label for="ourStrength">Bizim takım gücü</label><input id="ourStrength" type="number" min="1" max="150" value="90"></div>
-<div><label for="theirStrength">Rakip takım gücü</label><input id="theirStrength" type="number" min="1" max="150" value="90"></div></div>
-<label>Hakem rengi</label><div class="refbox">
-<label class="refopt"><input type="radio" name="ref" value="red"><span><i class="dot red"></i>Kırmızı</span><small class="smallnote">Çok katı</small></label>
-<label class="refopt"><input type="radio" name="ref" value="blue"><span><i class="dot blue"></i>Mavi</span><small class="smallnote">Dengeli</small></label>
-<label class="refopt"><input type="radio" name="ref" value="yellow" checked><span><i class="dot yellow"></i>Sarı</span><small class="smallnote">Orta</small></label>
-<label class="refopt"><input type="radio" name="ref" value="green"><span><i class="dot green"></i>Yeşil</span><small class="smallnote">Hoşgörülü</small></label></div>
-<div class="grid"><div><label for="oppStyle">Rakibin oyun tarzı</label><select id="oppStyle"><option value="unknown">Bilmiyorum</option><option value="wing">Kanatlardan hücum</option><option value="passing">Paslı oyun</option><option value="shoot">Kaleyi görünce vur</option><option value="counter">Kontra atak</option></select></div>
-<div><label for="squad">Bizim güçlü bölgemiz</label><select id="squad"><option value="balanced">Dengeli</option><option value="attack">Hücum hattımız güçlü</option><option value="midfield">Orta sahamız güçlü</option><option value="defense">Savunmamız güçlü</option></select></div></div>
-<button class="primary" id="run">KARŞI TAKTİĞİ HESAPLA</button>
-<p class="smallnote">Rakibin dizilişi analiz girdisidir. Önerilen diziliş, bizim sahaya çıkacağımız diziliştir.</p></section>
-<section class="panel hidden" id="result"><h2>2. BİZİM KARŞI TAKTİĞİMİZ</h2>
-<div class="heroresult"><div class="smallnote">BİZİM ÖNERİLEN DİZİLİŞİMİZ</div><div class="formation" id="ourFormation"></div><div id="chips"></div><p id="oneLine"></p></div>
-<div class="stats"><div class="stat"><b id="pressure"></b><span>BASKI</span></div><div class="stat"><b id="styleNum"></b><span>STİL</span></div><div class="stat"><b id="tempo"></b><span>TEMPO</span></div></div>
-<div class="explain" id="why"></div><div class="explain" id="homeAway"></div><div class="explain" id="refAdvice"></div><div class="explain" id="playingStyle"></div><div class="explain" id="roles"></div><div class="explain warn" id="caution"></div>
-<p class="smallnote">Öneriler stratejik başlangıç planıdır; galibiyet garantisi değildir. Oyuncu mevkileri, kondisyon, moral, kamp ve takım gücü de sonucu etkiler.</p></section>
-<div class="status" id="status">Varsayılan karşı taktik kuralları hazır.</div></main>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {firebaseConfig} from "./firebase-config.js";
-let remoteRules=null;
-try{const app=initializeApp(firebaseConfig),db=getFirestore(app),snap=await getDoc(doc(db,"publicConfig","tactics"));if(snap.exists())remoteRules=snap.data();document.getElementById("status").textContent=snap.exists()?"Yönetici panelindeki taktik ayarları yüklendi.":"Varsayılan karşı taktik kuralları kullanılıyor."}
-catch(e){document.getElementById("status").textContent="Çevrim içi ayarlar alınamadı; varsayılan kurallar kullanılıyor."}
-const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const plans={
-"4-3-3 A":["4-5-1","Paslı oyun",66,58,68,"Rakibin üç hücumcusuna karşı orta sahayı kalabalık tutup savunma önündeki alanı kapatmayı hedefliyoruz."],
-"4-3-3 B":["4-5-1","Paslı oyun",65,58,68,"Üç hücumcuyla gelen rakibe karşı orta saha yardımı ve kontrollü hücum öncelikli."],
-"4-4-2 A":["4-3-3 A","Kanatları kullan",70,66,75,"İki forvetli rakip yapısına karşı üç hücumcuyla savunma hattının genişliğini zorlamayı hedefliyoruz."],
-"4-4-2 B":["4-3-3 A","Kanatları kullan",70,65,74,"Dengeli 4-4-2 hattına karşı 4-3-3 A ile hücum genişliği oluşturuyoruz."],
-"4-5-1":["4-3-3 A","Kanatları kullan",72,67,76,"Rakip orta sahayı kalabalık tutuyor. Kanatlara yayılan üç hücumcuyla savunma bloğunu genişletmeye çalışıyoruz."],
-"4-2-3-1":["4-3-3 A","Kanatları kullan",71,66,75,"Rakibin iki ön liberolu ve üç hücumcu destekli merkezine karşı 4-3-3 A ile kanat genişliği oluşturuyoruz. Amaç merkezdeki kalabalığı aşmak ve savunmayı yana açmak."],
-"5-3-2":["4-3-3 A","Kanatları kullan",73,68,77,"Beşli savunmayı yatayda genişletmek için kanat hücumları ve üç forvetli yapı öneriliyor."],
-"5-2-3 A":["4-5-1","Paslı oyun",64,57,67,"Üç hücumcu ve beşli savunma geçişlerde tehlike yaratabilir. 4-5-1 ile orta sahayı destekleyip dengeyi koruyoruz."],
-"5-2-3 B":["4-5-1","Paslı oyun",64,57,67,"Rakibin üç hücumcusuna karşı orta saha yardımı ve kontrollü hücum öncelikli."],
-"5-4-1":["4-3-3 A","Kanatları kullan",72,67,75,"Kalabalık savunmanın yatay mesafesini artırmak için kanatlara açılıyoruz."],
-"3-4-3 A":["4-5-1","Paslı oyun",66,60,69,"Rakibin üç forvetine karşı dört savunmacı ve orta saha desteğiyle alan güvenliğini artırıyoruz."],
-"3-4-3 B":["4-5-1","Paslı oyun",66,60,69,"Üç hücumcuyla gelen rakibe karşı orta sahayı kalabalık tutuyoruz."],
-"3-5-2":["4-3-3 A","Kanatları kullan",70,65,74,"Rakip merkezde yoğunluk kuruyor. Kanat genişliğiyle merkezdeki kalabalığı aşmaya çalışıyoruz."]
+<div><label>Rakibin dizilişi</label><select id="opp">
+<option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1</option><option>3-4-3 A</option><option>3-4-3 B</option><option>3-5-2</option>
+</select></div>
+<div><label>Maç nerede?</label><select id="venue"><option value="home">Ev sahibi</option><option value="away">Deplasman</option></select></div>
+<div><label>Bizim takım gücü (ortalama)</label><input id="ours" type="number" min="1" max="120" value="95"></div>
+<div><label>Rakip takım gücü (ortalama)</label><input id="theirs" type="number" min="1" max="120" value="95"></div>
+<div><label>Rakibin oyun tarzı</label><select id="oppstyle"><option value="unknown">Bilmiyorum</option><option value="wing">Kanatları kullan</option><option value="pass">Paslı oyun</option><option value="shoot">Kaleyi görünce vur</option><option value="counter">Kontra atak</option><option value="long">Uzun toplar</option></select></div>
+<div><label>Bizim en güçlü bölgemiz</label><select id="strength"><option value="balanced">Dengeli</option><option value="attack">Hücum</option><option value="mid">Orta saha</option><option value="def">Savunma</option></select></div>
+</div>
+<label>Hakem rengi</label>
+<div class="refrow">
+<label class="refbox"><input type="radio" name="ref" value="red" checked> 🔴 Kırmızı</label>
+<label class="refbox"><input type="radio" name="ref" value="blue"> 🔵 Mavi</label>
+<label class="refbox"><input type="radio" name="ref" value="yellow"> 🟡 Sarı</label>
+<label class="refbox"><input type="radio" name="ref" value="green"> 🟢 Yeşil</label>
+</div>
+<button class="btn" id="make">KARŞI TAKTİĞİ HAZIRLA</button>
+<div id="output"></div>
+</div>
+</section>
+
+<section id="ready" class="page">
+<div class="card">
+<h2>Hazır taktikler</h2>
+<p>Hazır plan seçerken ev/deplasman farkını dikkate al. Bunlar başlangıç şablonlarıdır; kadro gücüne ve rakibe göre ayarlanmalıdır.</p>
+<div class="grid">
+<div><label>Maç yeri</label><select id="readyVenue"><option value="home">Ev sahibi</option><option value="away">Deplasman</option></select></div>
+<div><label>Hedef</label><select id="readyGoal"><option value="strong">Güçlü rakibe karşı</option><option value="equal">Denk rakibe karşı</option><option value="weak">Zayıf rakibe karşı</option><option value="defend">Skoru korumak</option></select></div>
+</div>
+<div id="readyOutput"></div>
+</div>
+</section>
+
+<section id="guide" class="page">
+<div class="card">
+<h2>OSM taktik seçenekleri</h2>
+<h3>Dizilişler</h3>
+<p>4-3-3 A, 4-3-3 B, 4-4-2 A, 4-4-2 B, 4-5-1, 4-2-3-1, 5-3-2, 5-2-3 A, 5-2-3 B, 5-4-1, 3-4-3 A, 3-4-3 B ve 3-5-2.</p>
+<h3>Oyun planları</h3>
+<ul><li>Kanatları kullan</li><li>Paslı oyun</li><li>Kaleyi görünce vur</li><li>Kontra atak</li><li>Uzun toplar</li></ul>
+<h3>Diğer taktik ayarları</h3>
+<ul><li>Baskı: 0–100</li><li>Stil: 0–100 (savunmacıdan hücumcuya)</li><li>Tempo: 0–100</li><li>Markaj: Alan markajı / Adam markajı</li><li>Ofsayt taktiği: Açık / Kapalı</li><li>Müdahale: Dikkatli / Normal / Agresif</li></ul>
+<h3>Oyuncu görevleri</h3>
+<ul><li>Forvetler: Hücumda kal / Orta sahaya yardım et / Orta sahaya dön</li><li>Orta saha: Pozisyonunu koru / Forvetleri destekle / Defansa yardım et</li><li>Defans: Geride kal / Bekleri ileri çıkar</li></ul>
+<p class="small">Not: OSM sürümüne, lig ayarlarına veya oyundaki dil güncellemelerine göre bazı seçenek adları değişebilir. Hakem renklerinin müdahale riskiyle ilişkisi oyun ekranında görünen açıklamaya göre teyit edilmelidir.</p>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');if(b.dataset.page==='ready')showReady()}));
+const formations=['4-3-3 A','4-3-3 B','4-4-2 A','4-4-2 B','4-5-1','4-2-3-1','5-3-2','5-2-3 A','5-2-3 B','5-4-1','3-4-3 A','3-4-3 B','3-5-2'];
+function counterFor(o,venue,diff,strong){
+ let f,why,style,mark='Alan markajı',off='Kapalı';
+ if(['4-3-3 A','4-3-3 B','3-4-3 A','3-4-3 B','5-2-3 A','5-2-3 B'].includes(o)){f='4-5-1';why='Rakibin hücum hattı kalabalık. Beşli orta saha ile merkezde sayısal denge kurup boşlukları daraltmayı hedefliyoruz.';style='Kontra atak';}
+ else if(['4-5-1','4-2-3-1','5-3-2','5-4-1','3-5-2'].includes(o)){f='4-3-3 A';why='Rakip merkezde kalabalık veya geride bekleyen bir yapı kullanıyor. Üç forvetle savunma hattını genişletip kanatlardan baskı kurmayı hedefliyoruz.';style='Kanatları kullan';}
+ else {f='4-3-3 A';why='Rakibin dengeli dizilişine karşı hücum genişliği ve orta saha desteğiyle baskı kurmayı hedefliyoruz.';style='Kanatları kullan';}
+ if(strong==='mid' && f==='4-3-3 A'){f='4-4-2 B';why+=' Orta saha gücün yüksek olduğu için iki forvetli 4-4-2 B de değerlendirilebilir.';}
+ if(strong==='def' || diff<=-9){f='4-5-1';style='Kontra atak';why='Rakibe göre daha zayıf olduğumuz için önce savunma güvenliği ve hızlı çıkış tercih ediyoruz. '+why;}
+ if(strong==='attack' && diff>=5 && venue==='home'){f='4-3-3 A';style='Kanatları kullan';}
+ let pressure=diff>=8?78:diff>=2?72:diff>=-4?65:57;
+ let styleVal=diff>=8?72:diff>=2?63:diff>=-4?48:35;
+ let tempo=diff>=8?78:diff>=2?72:diff>=-4?65:58;
+ if(venue==='away'){pressure-=7;styleVal-=6;tempo-=3;why+=' Deplasmanda risk azaltılarak baskı ve stil biraz düşürüldü.'}
+ else {pressure+=3;styleVal+=4;why+=' İç sahada taraftar avantajıyla daha cesur başlangıç yapıyoruz.'}
+ if(style==='Kontra atak'){styleVal=Math.min(styleVal,43);tempo=Math.max(tempo,68)}
+ if(o==='4-5-1'||o==='5-4-1'){off='Kapalı';}
+ const ref=document.querySelector('input[name="ref"]:checked').value;
+ let tackle='Normal';let refText='';
+ if(ref==='red'){tackle='Dikkatli';pressure-=3;refText='Kırmızı hakem: kart riski yüksek kabul edilerek dikkatli müdahale seçildi.'}
+ if(ref==='blue'){tackle='Normal';refText='Mavi hakem: normal müdahale önerildi.'}
+ if(ref==='yellow'){tackle='Normal';refText='Sarı hakem: kontrollü ve normal müdahale önerildi.'}
+ if(ref==='green'){tackle='Agresif';refText='Yeşil hakem: agresif müdahale düşünülebilir; oyuncuların kart ve sakatlık riskini yine de takip et.'}
+ if(diff>=10 && venue==='home' && ref!=='red')pressure+=3;
+ pressure=Math.max(35,Math.min(90,pressure));styleVal=Math.max(25,Math.min(85,styleVal));tempo=Math.max(40,Math.min(90,tempo));
+ let roles=f.startsWith('4-5-1')?['Forvet: Hücumda kal','Orta saha: Defansa yardım et','Defans: Geride kal']:['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
+ if(f==='4-4-2 B')roles=['Forvet: Hücumda kal','Orta saha: Pozisyonunu koru','Defans: Geride kal'];
+ return {f,why,style,pressure,styleVal,tempo,mark,off,tackle,refText,roles};
+}
+$('make').onclick=()=>{
+ const o=$('opp').value,venue=$('venue').value,ours=+$('ours').value||90,theirs=+$('theirs').value||90,diff=ours-theirs;
+ const r=counterFor(o,venue,diff,$('strength').value);
+ $('output').innerHTML=`<div class="result"><h2>Önerilen karşı taktik</h2><div class="pill">Rakip: ${o}</div><div class="pill">Bizim dizilişimiz: ${r.f}</div><div class="pill">${venue==='home'?'Ev sahibi':'Deplasman'}</div><div class="statgrid"><div class="stat"><b>${r.pressure}</b><span>BASKI</span></div><div class="stat"><b>${r.styleVal}</b><span>STİL</span></div><div class="stat"><b>${r.tempo}</b><span>TEMPO</span></div></div><h3>Oyun planı: ${r.style}</h3><p>${r.why}</p><h3>Diğer ayarlar</h3><p>Markaj: <b>${r.mark}</b> • Ofsayt: <b>${r.off}</b> • Müdahale: <b>${r.tackle}</b></p><p>${r.refText}</p><h3>Oyuncu görevleri</h3><ul>${r.roles.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="small">Bu öneri kadro ortalamaları ve seçtiğin koşullara göre hazırlanmış başlangıç planıdır. OSM maç motorunda kesin galibiyet garantisi yoktur.</p></div>`;
 };
-const refs={
-red:["Kırmızı","Dikkatli müdahale",-5,"En katı hakem olarak ele alınıyor. Sert/agresif müdahale yerine dikkatli müdahale seç; kart ve duran top riskini gereksiz artırma."],
-blue:["Mavi","Normal müdahale",0,"Dengeli müdahale kullan. Sırf hakem rengi nedeniyle aşırı sertleşme."],
-yellow:["Sarı","Normal müdahale",-1,"Kontrollü ve normal müdahale ile başla. Oyuncuların kart durumunu dikkate al."],
-green:["Yeşil","Agresif müdahale değerlendirilebilir",2,"Daha hoşgörülü kabul edilse de kontrolsüz sertlik seçme. Kart riski düşükse agresif müdahale düşünülebilir."]
-};
-$("run").addEventListener("click",()=>{
-const oppF=$("oppFormation").value,venue=$("venue").value,ours=clamp(Number($("ourStrength").value)||90,1,150),theirs=clamp(Number($("theirStrength").value)||90,1,150),ref=document.querySelector('input[name="ref"]:checked').value,oppStyle=$("oppStyle").value,squad=$("squad").value;
-const base=plans[oppF]||plans["4-2-3-1"];let [f,attack,p,s,t,why]=base;let power="";
-const gap=ours-theirs;if(gap>=12){p+=4;s+=2;t+=2;power="Takım gücümüz belirgin yüksek; baskı ve tempo bir miktar artırıldı."}else if(gap<=-12){p-=7;s-=4;t-=5;power="Rakip belirgin güçlü; savunma dengesi için daha kontrollü değerler seçildi."}else{power="Takım güçleri yakın; dengeli başlangıç değerleri kullanıldı."}
-let venueText=venue==="home"?"Evimizde daha girişken başlangıç: baskı ve hücum isteği bir miktar artırıldı.":"Deplasmanda daha kontrollü başlangıç: savunma mesafelerini koru ve doğru anda hücuma çık.";
-if(venue==="home"){p+=3;s+=2}else{p-=4;s-=2;t-=2}
-const r=refs[ref];p+=r[2];
-let game="Rakibin oyun tarzı bilinmediği için temel karşı plan korunuyor.";
-if(oppStyle==="counter"){p-=4;t-=3;game="Rakip kontra oynuyor: baskıyı aşırı yükseltme, defans çizgisini kontrollü tut ve ofsayt tuzağından kaçın."}
-if(oppStyle==="wing")game="Rakip kanatlardan geliyor: beklerin savunma desteği vermeli, orta saha kenarlara yardıma gelmeli ve kanat arkası boşlukları kapatılmalı.";
-if(oppStyle==="passing"){p+=2;game="Rakip paslı oynuyor: pas açılarını kapat, takım halinde alan daralt ve merkezde rahat dönmesine izin verme."}
-if(oppStyle==="shoot")game="Rakip uzaktan şut arıyor: ceza sahası önü ve ikinci toplar için orta saha savunma desteğini koru.";
-let squadText="Dengeli kadro seçeneği nedeniyle özel bir hat avantajı varsayılmadı.";
-if(squad==="attack"){s+=2;t+=2;squadText="Hücum hattımız güçlü; hücum planı destekleniyor ama savunma dengesi korunmalı."}
-if(squad==="midfield"){p+=2;s+=1;squadText="Orta sahamız güçlü; topa sahip olma ve merkez kontrolü planını uygulamaya odaklan."}
-if(squad==="defense"){p-=1;s-=2;squadText="Savunmamız güçlü; sabırlı ve güvenli oyunla rakibin hata yapmasını bekleyebiliriz."}
-p=clamp(Math.round(p),35,85);s=clamp(Math.round(s),35,85);t=clamp(Math.round(t),35,90);
-const key=f.replaceAll("-","").replaceAll(" ","").toLowerCase(),custom=remoteRules?.formations?.[key];
-if(custom){p=clamp(Number(custom.pressure??custom.baski??p),0,100);s=clamp(Number(custom.styleValue??custom.stilSayisi??s),0,100);t=clamp(Number(custom.tempo??t),0,100);attack=custom.style??attack}
-$("ourFormation").textContent=f;$("chips").innerHTML=`<span class="tag">Rakip: ${oppF}</span><span class="tag">${venue==="home"?"Ev sahibi":"Deplasman"}</span><span class="tag">${r[0]} hakem</span>`;
-$("oneLine").textContent=`Rakibin ${oppF} dizilişine karşı bizim önerimiz ${f}. Sahaya çıkacağımız diziliş budur.`;
-$("pressure").textContent=p;$("styleNum").textContent=s;$("tempo").textContent=t;
-$("why").innerHTML=`<strong>Bu karşı diziliş neden seçildi?</strong><br>${why}<br><br><strong>Güç farkı:</strong> ${power}<br><strong>Kadro:</strong> ${squadText}`;
-$("homeAway").innerHTML=`<strong>${venue==="home"?"Ev sahibi":"Deplasman"} maç planı</strong><br>${venueText}`;
-$("refAdvice").innerHTML=`<strong>${r[0]} hakeme karşı nasıl çıkılır?</strong><br><strong>Müdahale:</strong> ${r[1]}.<br>${r[3]}`;
-$("playingStyle").innerHTML=`<strong>Oyun planı</strong><br><strong>Hücum:</strong> ${attack}.<br><strong>Markaj:</strong> Alan markajı başlangıç önerisi.<br><strong>Ofsayt:</strong> Rakip kontra oynuyorsa kapalı; diğer durumlarda kadro hızına ve rakip forvetlerine göre karar ver.<br><strong>Rakibin oyun tarzı:</strong> ${game}`;
-let roles=f==="4-5-1"?"Forvet: Hücumda kal. Orta saha: Pozisyonunu koru ve forvete destek mesafesini kaybetme. Defans: Geride kal; orta saha ile savunma arasındaki boşluğu kapat.":"Forvetler: Hücumda kal. Orta saha: Pozisyonunu koru. Defans: Rakibin kontra tehdidine göre geride kal veya dengeli çizgide oyna.";
-$("roles").innerHTML=`<strong>Oyuncu görevleri</strong><br>${roles}`;
-$("caution").innerHTML="<strong>Maç öncesi son kontrol</strong><br>Oyuncuların kondisyonunu, moralini, mevkilerini ve kart durumlarını kontrol et. Hakem rengi müdahale önerisini etkiler; baskı, stil ve tempo rakip dizilişi, saha ve takım gücü birlikte değerlendirilerek hesaplanır.";
-$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth",block:"start"});
-});
-</script></body></html>
+function showReady(){
+ const v=$('readyVenue').value,g=$('readyGoal').value,away=v==='away';
+ let a;
+ if(g==='strong')a={f:'4-5-1',s:'Kontra atak',p:away?48:55,st:away?32:38,t:away?68:72,m:'Alan markajı',o:'Kapalı',tk:'Dikkatli',why:'Güçlü rakibe karşı merkezde kalabalık kal, savunma arkasına hızlı çık.'};
+ if(g==='equal')a={f:'4-3-3 A',s:'Kanatları kullan',p:away?63:70,st:away?57:64,t:away?68:73,m:'Alan markajı',o:'Kapalı',tk:'Normal',why:'Dengeli rakibe karşı kanat genişliği ve kontrollü baskı kullan.'};
+ if(g==='weak')a={f:'4-3-3 A',s:'Kanatları kullan',p:away?70:80,st:away?68:78,t:away?72:80,m:'Alan markajı',o:'Açık',tk:'Normal',why:'Zayıf rakibe karşı topa sahip olmayı ve hücum baskısını artır.'};
+ if(g==='defend')a={f:'4-5-1',s:'Kontra atak',p:away?42:48,st:away?25:30,t:away?62:65,m:'Alan markajı',o:'Kapalı',tk:'Dikkatli',why:'Skoru korumak için savunma hattını bozma, gereksiz risk alma.'};
+ $('readyOutput').innerHTML=`<div class="result"><h3>${away?'Deplasman':'Ev sahibi'} • ${a.f}</h3><div class="statgrid"><div class="stat"><b>${a.p}</b><span>BASKI</span></div><div class="stat"><b>${a.st}</b><span>STİL</span></div><div class="stat"><b>${a.t}</b><span>TEMPO</span></div></div><p><b>Oyun planı:</b> ${a.s}</p><p><b>Markaj:</b> ${a.m} • <b>Ofsayt:</b> ${a.o} • <b>Müdahale:</b> ${a.tk}</p><p>${a.why}</p><p><b>Oyuncu görevleri:</b> Forvetler hücumda kalır • Orta saha pozisyonunu korur • Defans geride kalır.</p><p class="small">Hazır şablondur; rakibin dizilişini ve kadro farkını hesaba katmadan doğrudan kesin reçete olarak kullanma.</p></div>`;
+}
+$('readyVenue').addEventListener('change',showReady);$('readyGoal').addEventListener('change',showReady);showReady();
+</script>
+</body></html>

@@ -70,3 +70,62 @@ function showReady(){let f=$('readyFormation').value,v=$('readyVenue').value,g=$
 let players=[];function norm(s){return String(s||'').trim().toLocaleLowerCase('tr')};function renderPlayers(){let n=players.filter(x=>(!$('qName').value||norm(x.name).includes(norm($('qName').value)))&&(!$('qCountry').value||norm(x.country).includes(norm($('qCountry').value)))&&(!$('qPosition').value||norm(x.position)===norm($('qPosition').value))&&(!$('qClub').value||norm(x.club).includes(norm($('qClub').value)))&&(!$('qAge').value||Number(x.age)===Number($('qAge').value))&&(!$('qStrength').value||Number(x.strength)>=Number($('qStrength').value)));$('scoutCount').textContent=`${n.length} oyuncu bulundu • Toplam kayıt: ${players.length}`;$('scoutResults').innerHTML=n.slice(0,150).map(x=>`<div class="player"><b>${escapeHtml(x.name)}</b><div class="small">${escapeHtml(x.country)} • ${escapeHtml(x.position)} • ${escapeHtml(x.club)} • Yaş: ${escapeHtml(x.age)} • Güç: ${escapeHtml(x.strength)} • Değer: ${escapeHtml(x.value)}</div></div>`).join('')||'<p>Bu filtrelerle oyuncu bulunamadı.</p>'}function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('csvFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;let text=await file.text(),lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean),headers=lines.shift().split(',').map(x=>norm(x).replace(/^"|"$/g,''));let idx=k=>headers.indexOf(k);players=lines.map(line=>{let cols=line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)||[];cols=cols.filter((x,i)=>i<headers.length).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));return{name:cols[idx('name')]||'',country:cols[idx('country')]||'',position:cols[idx('position')]||'',club:cols[idx('club')]||'',age:cols[idx('age')]||'',strength:cols[idx('strength')]||'',value:cols[idx('value')]||''}}).filter(x=>x.name);renderPlayers()});$('searchPlayers').onclick=renderPlayers;
 </script></body></html>
+// OSM DRİPKİNG OYUNCULARI
+const dripkingPlayers = [
+"hasanakkurt1907",
+"ozgurrtekinnn",
+"Ozi16",
+"VeyselAcar1907",
+"Senol3407",
+"Runner11",
+"CAKIROGLU 27",
+"R4MOO",
+"SKPrometheusQQ",
+"Muhammedaltn01",
+"Uğur Akbulutt",
+"Ferhat6327",
+"Online yakışıklı",
+"ERDOĞAN FK55",
+"RİCARDO BATU",
+"Emre Ertuğrul 42",
+"ADİL ADİLOVİÇ",
+"Zaferiç_1",
+"Zwaine",
+];
+
+const nav = document.querySelector("nav");
+const tab = document.createElement("button");
+tab.textContent = "OSM DRİPKİNG OYUNCULARI";
+tab.dataset.page = "dripking";
+nav.appendChild(tab);
+
+const section = document.createElement("section");
+section.id = "dripking";
+section.className = "page";
+section.innerHTML = `
+<div class="card">
+<h2>OSM DRİPKİNG OYUNCULARI</h2>
+<p>Oyuncunu seç, taktiklerini görüntüle.</p>
+<div id="dripkingList"></div>
+<div id="dripkingTactics"></div>
+</div>`;
+document.querySelector("main").appendChild(section);
+
+tab.addEventListener("click", () => {
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+tab.classList.add("active");
+section.classList.add("active");
+});
+
+const list = document.getElementById("dripkingList");
+dripkingPlayers.forEach(name=>{
+const b=document.createElement("button");
+b.className="btn";
+b.textContent="⚽ "+name;
+b.onclick=()=>{
+document.getElementById("dripkingTactics").innerHTML=
+`<div class="result"><h3>${name}</h3><p>Bu oyuncunun özel taktikleri henüz eklenmedi.</p></div>`;
+};
+list.appendChild(b);
+});

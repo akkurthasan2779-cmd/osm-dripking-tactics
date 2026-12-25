@@ -252,22 +252,64 @@ $("publishBtn").onclick=async()=>{
 
 $("counterBtn").onclick=()=>{
   const opp=$("opponent").value, venue=$("venue").value, strength=$("strength").value, ref=$("referee").value;
-  let formation="4-3-3 A", plan="Kanatları kullan", press=70, style=65, tempo=75, marking="Alan markajı", offside="Kapalı";
-  if(strength==="weak" || ["5-3-2","5-2-3 A","5-2-3 B"].includes(opp)){formation="4-5-1";plan="Kontra atak";press=35;style=30;tempo=65;marking="Alan markajı";}
-  if(["4-5-1","4-2-3-1"].includes(opp)){formation="4-3-3 A";plan="Kanatları kullan";press=72;style=68;tempo=76;}
-  if(venue==="Deplasman" && strength==="equal"){press-=5;tempo-=3;}
-  if(ref==="Kırmızı"){press=Math.min(press,60);}
-  if(ref==="Sarı"){press=Math.min(press,65);}
+  let formation="4-3-3 A", plan="Kanatları kullan", press=70, style=65, tempo=75;
+  let marking="Alan markajı", offside="Kapalı", attack="Forvet: Hücum", midfield="Orta saha: Pozisyonunu koru", defence="Defans: Geride kal";
+  let special433=false;
+
+  // Özel DRİPKİNG kuralı: Rakip 4-3-3 A/B ise 5-2-3 A kontra.
+  if(opp==="4-3-3 A" || opp==="4-3-3 B"){
+    special433=true;
+    formation="5-2-3 A"; plan="Kontra atak";
+    press=40; style=31; tempo=70;
+    marking="Alan markajı"; offside="Kapalı";
+    attack="Forvet: Hücum"; midfield="Orta saha: Pozisyonunu koru"; defence="Defans: Geride kal";
+  } else {
+    if(strength==="weak"){
+      formation="4-5-1"; plan="Kontra atak"; press=38; style=32; tempo=68;
+    } else if(["5-3-2","5-2-3 A","5-2-3 B","5-3-3"].includes(opp)){
+      formation="4-3-3 A"; plan="Kanatları kullan"; press=68; style=65; tempo=74;
+    } else if(["4-5-1","4-2-3-1","3-5-2"].includes(opp)){
+      formation="4-3-3 A"; plan="Kanatları kullan"; press=70; style=66; tempo=75;
+    } else if(["4-4-2 A","4-4-2 B"].includes(opp)){
+      formation="4-3-3 A"; plan="Kanatları kullan"; press=70; style=64; tempo=74;
+    } else if(["3-4-3 A","3-4-3 B"].includes(opp)){
+      formation="4-4-2 B"; plan="Paslı oyun"; press=62; style=48; tempo=68;
+    }
+    if(venue==="Deplasman" && strength==="equal"){press-=5;tempo-=3;}
+    if(strength==="strong"){press=Math.min(press+3,78);}
+  }
+  // Hakem sertliği müdahaleyi etkiler; 4-3-3'e karşı belirlenen sayısal taktik korunur.
+  const tackle=ref==="Kırmızı"?"Dikkatli":ref==="Sarı"?"Normal":"Agresif değerlendirilebilir";
+  if(ref==="Kırmızı" && !special433) press=Math.min(press,60);
+  if(ref==="Sarı" && !special433) press=Math.min(press,65);
   $("counterResult").classList.remove("hidden");
-  $("counterResult").textContent=`Önerilen diziliş: ${formation}\nOyun planı: ${plan}\nBaskı: ${press} | Stil: ${style} | Tempo: ${tempo}\nMarkaj: ${marking} | Ofsayt: ${offside}\nForvet: Hücum | Orta saha: Pozisyonunu koru | Defans: Geride kal\nMüdahale: ${ref==="Kırmızı"?"Dikkatli":ref==="Sarı"?"Normal":"Agresif değerlendirilebilir"}`;
+  $("counterResult").textContent=`ÖNERİLEN DİZİLİŞ: ${formation}\nOyun planı: ${plan}\nBaskı: ${press} | Stil: ${style} | Tempo: ${tempo}\nMarkaj: ${marking} | Ofsayt: ${offside}\n${attack}\n${midfield}\n${defence}\nMüdahale: ${tackle}\n${special433?"DRİPKİNG özel kuralı: Rakip 4-3-3 oynadığı için 5-2-3 A kontra planı uygulandı.":"Bu öneri rakip dizilişi, saha ve takım gücüne göre oluşturuldu."}`;
 };
 
-const ready=[
-["4-3-3 A • Kanat","4-3-3 A","Kanatları kullan","70 / 65 / 75","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
-["4-5-1 • Kontra","4-5-1","Kontra atak","35 / 30 / 65","Forvet yalnız hücum • Orta saha destek • Defans geride"],
-["4-4-2 B • Pas","4-4-2 B","Paslı oyun","65 / 55 / 70","Forvet hücum • Orta saha destek • Defans geride"],
-["4-2-3-1 • Kontrollü","4-2-3-1","Paslı oyun","60 / 45 / 65","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"]
+const ready=[];
+const readyBases=[
+  ["4-3-3 A","Kanatları kullan",70,65,75,"Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+  ["4-3-3 B","Kanatları kullan",68,63,73,"Forvet hücum • Orta saha destek • Defans geride"],
+  ["4-4-2 A","Kanatları kullan",66,62,70,"Forvet hücum • Orta saha destek • Defans geride"],
+  ["4-4-2 B","Paslı oyun",65,55,70,"Forvet hücum • Orta saha destek • Defans geride"],
+  ["4-5-1","Kontra atak",38,32,68,"Forvet yalnız hücum • Orta saha destek • Defans geride"],
+  ["4-2-3-1","Paslı oyun",60,45,65,"Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+  ["5-3-2","Kontra atak",42,35,68,"Forvet kontra • Orta saha pozisyonunu koru • Defans geride"],
+  ["5-2-3 A","Kontra atak",40,31,70,"Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+  ["5-2-3 B","Kontra atak",38,33,67,"Forvet hücum • Orta saha destek • Defans geride"],
+  ["3-5-2","Paslı oyun",64,50,69,"Forvet hücum • Orta saha destek • Defans geride"]
 ];
+const readySituations=[
+  ["Genel",0,0,0],
+  ["İç saha",3,2,2],
+  ["Deplasman",-4,-2,-3],
+  ["Rakip güçlü",-6,-3,-2],
+  ["Rakip zayıf",5,3,4]
+];
+readyBases.forEach((base,i)=>readySituations.forEach((sit,j)=>{
+  const clamp=n=>Math.max(0,Math.min(100,n));
+  ready.push([`${base[0]} • ${sit[0]} • ${i*5+j+1}`,base[0],base[1],`${clamp(base[2]+sit[1])} / ${clamp(base[3]+sit[2])} / ${clamp(base[4]+sit[3])}`,base[5]]);
+}));
 ready.forEach(x=>{
   const c=document.createElement("div");c.className="card";
   const b=document.createElement("b");b.textContent=x[0];

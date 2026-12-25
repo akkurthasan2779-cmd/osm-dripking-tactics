@@ -17,6 +17,7 @@ input,select,textarea{width:100%;background:#0b1525;color:var(--txt);border:1px 
 textarea{min-height:90px;resize:vertical}
 button,.linkbtn{border:0;border-radius:9px;padding:12px 14px;font-weight:800;cursor:pointer;background:var(--gold);color:#151515;margin:5px 4px 3px 0}
 button.secondary{background:#263a56;color:#fff}button.danger{background:#7f1d1d;color:#fff}button:disabled{opacity:.5}
+.vote-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.vote-btn{background:#263a56;color:#fff;margin:0;padding:9px 13px}.vote-btn.active-like{background:#166534;color:#fff}.vote-btn.active-dislike{background:#991b1b;color:#fff}
 nav{display:flex;gap:7px;overflow:auto;padding:9px 0 12px}
 nav button{white-space:nowrap;background:#22344e;color:#fff;font-size:12px;padding:10px}
 nav button.active{background:var(--gold);color:#111}
@@ -27,6 +28,11 @@ nav button.active{background:var(--gold);color:#111}
 .stat b{display:block;font-size:22px;color:var(--gold);margin-bottom:4px}
 .card{background:#0d192a;border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0}
 .cardhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.formation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.formation-tile{background:linear-gradient(145deg,#1b2b43,#0d192a);color:#fff;border:1px solid #405675;border-radius:12px;padding:18px 10px;text-align:center;font-size:17px;font-weight:900;margin:0;min-height:66px}
+.formation-tile:active{transform:scale(.98)}
+.backbtn{background:#263a56;color:#fff;margin:0 0 12px}
+@media(min-width:600px){.formation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tag{font-size:11px;color:#111;background:var(--gold);padding:4px 7px;border-radius:20px;font-weight:bold}
 .small{font-size:12px;color:var(--muted)}.tactictext{white-space:pre-wrap;line-height:1.55;margin-top:10px}
 a{color:#8dbbff;word-break:break-word}
@@ -87,7 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </section>
 
     <section class="page" id="page-ready">
-      <div class="panel"><h2>Hazır Taktikler</h2><div id="readyList"></div></div>
+      <div class="panel"><h2>Hazır Taktikler</h2><p class="notice">Önce dizilişi seç. Açılan sayfada yalnızca o dizilişe ait taktikleri göreceksin.</p><div id="formationMenu" class="formation-grid"></div><div id="formationDetail" class="hidden"><button type="button" class="backbtn" id="backToFormations">← DİZİLİŞLERE DÖN</button><h3 id="selectedFormationTitle"></h3><div id="readyList"></div></div></div>
     </section>
 
     <section class="page" id="page-scout">
@@ -153,7 +159,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp,arrayUnion,arrayRemove,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase ayarlarında apiKey alanına kendi mevcut index.html dosyandaki API anahtarını yapıştır. */
 const firebaseConfig = {
@@ -188,6 +194,24 @@ $("loginBtn").onclick = async () => {
 };
 $("logoutBtn").onclick = () => signOut(auth);
 
+// Her üye bir taktiğe tek oy verebilir; yeniden basarsa oyunu geri alır,
+// diğer düğmeye basarsa oyunu karşı tarafa taşır.
+async function voteForTactic(tacticId,choice,uid){
+  const ref=doc(db,"tactics",tacticId);
+  try{
+    const changes={likes:arrayRemove(uid),dislikes:arrayRemove(uid)};
+    if(choice==="like"){
+      // Mevcut oy durumunu canlı listeden kontrol et; aynı düğmeye basınca oyu kaldır.
+      const cardData=window.__tacticVoteState?.[tacticId]||{};
+      if(!(cardData.likes||[]).includes(uid)) changes.likes=arrayUnion(uid);
+    } else {
+      const cardData=window.__tacticVoteState?.[tacticId]||{};
+      if(!(cardData.dislikes||[]).includes(uid)) changes.dislikes=arrayUnion(uid);
+    }
+    await updateDoc(ref,changes);
+  }catch(e){alert("Oy kaydedilemedi. Firebase Firestore güvenlik kurallarında taktik belgesini güncelleme izni gerekebilir. Hata: "+e.message);}
+}
+
 onAuthStateChanged(auth,user=>{
   currentUser=user;
   $("loggedOut").classList.toggle("hidden",!!user);
@@ -206,12 +230,26 @@ onAuthStateChanged(auth,user=>{
       list.innerHTML="";
       snap.forEach(d=>{
         const t=d.data(), own=t.authorUid===user.uid;
+        window.__tacticVoteState=window.__tacticVoteState||{};
+        window.__tacticVoteState[d.id]={likes:Array.isArray(t.likes)?t.likes:[],dislikes:Array.isArray(t.dislikes)?t.dislikes:[]};
         const card=document.createElement("div");card.className="card";
         const title=document.createElement("b");title.textContent=t.title||"Başlıksız taktik";
         const meta=document.createElement("div");meta.className="small";meta.textContent=(t.formation||"")+" • "+(t.plan||"")+" • "+(t.authorName||"Üye");
         const body=document.createElement("div");body.className="tactictext";
         body.textContent=`Baskı: ${t.press??"-"} | Stil: ${t.style??"-"} | Tempo: ${t.tempo??"-"}\n${t.notes||""}`;
         card.append(title,meta,body);
+        const likes=Array.isArray(t.likes)?t.likes:[];
+        const dislikes=Array.isArray(t.dislikes)?t.dislikes:[];
+        const voteRow=document.createElement("div");voteRow.className="vote-row";
+        const likeBtn=document.createElement("button");
+        likeBtn.className="vote-btn"+(likes.includes(user.uid)?" active-like":"");
+        likeBtn.textContent=`👍 Beğen ${likes.length}`;
+        const dislikeBtn=document.createElement("button");
+        dislikeBtn.className="vote-btn"+(dislikes.includes(user.uid)?" active-dislike":"");
+        dislikeBtn.textContent=`👎 Beğenme ${dislikes.length}`;
+        likeBtn.onclick=()=>voteForTactic(d.id,"like",user.uid);
+        dislikeBtn.onclick=()=>voteForTactic(d.id,"dislike",user.uid);
+        voteRow.append(likeBtn,dislikeBtn);card.append(voteRow);
         if(own){
           const del=document.createElement("button");del.className="danger";del.textContent="TAKTİĞİMİ SİL";
           del.onclick=async()=>{if(confirm("Bu taktiği silmek istiyor musun?")){try{await deleteDoc(doc(db,"tactics",d.id));}catch(e){alert("Silinemedi: "+e.message);}}};
@@ -310,12 +348,31 @@ readyBases.forEach((base,i)=>readySituations.forEach((sit,j)=>{
   const clamp=n=>Math.max(0,Math.min(100,n));
   ready.push([`${base[0]} • ${sit[0]} • ${i*5+j+1}`,base[0],base[1],`${clamp(base[2]+sit[1])} / ${clamp(base[3]+sit[2])} / ${clamp(base[4]+sit[3])}`,base[5]]);
 }));
-ready.forEach(x=>{
-  const c=document.createElement("div");c.className="card";
-  const b=document.createElement("b");b.textContent=x[0];
-  const p=document.createElement("div");p.className="tactictext";p.textContent=`Diziliş: ${x[1]}\nPlan: ${x[2]}\nBaskı / Stil / Tempo: ${x[3]}\n${x[4]}`;
-  c.append(b,p);$("readyList").append(c);
+// Hazır taktikleri diziliş sekmelerine ayır: her sekmede yalnızca seçilen diziliş görünür.
+const formations=[...new Set(ready.map(x=>x[1]))];
+formations.forEach(formation=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="formation-tile";btn.textContent=formation;
+  btn.onclick=()=>showFormationTactics(formation);
+  $("formationMenu").append(btn);
 });
+function showFormationTactics(formation){
+  $("formationMenu").classList.add("hidden");
+  $("formationDetail").classList.remove("hidden");
+  $("selectedFormationTitle").textContent=formation+" TAKTİKLERİ";
+  $("readyList").innerHTML="";
+  ready.filter(x=>x[1]===formation).forEach(x=>{
+    const c=document.createElement("div");c.className="card";
+    const b=document.createElement("b");b.textContent=x[0];
+    const p=document.createElement("div");p.className="tactictext";
+    p.textContent=`Diziliş: ${x[1]}\nPlan: ${x[2]}\nBaskı / Stil / Tempo: ${x[3]}\n${x[4]}`;
+    c.append(b,p);$("readyList").append(c);
+  });
+}
+$("backToFormations").onclick=()=>{
+  $("formationDetail").classList.add("hidden");
+  $("formationMenu").classList.remove("hidden");
+};
 
 $("scoutBtn").onclick=()=>{
   const name=$("playerName").value.trim(), pos=$("playerPos").value, power=Number($("playerPower").value), age=Number($("playerAge").value);

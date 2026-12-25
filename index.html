@@ -70,6 +70,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .scout-new-note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.55}
 @media(max-width:520px){.scout-new-grid{grid-template-columns:1fr}.scout-new-field.full{grid-column:auto}.scout-new-actions{flex-direction:column}}
 
+
+.scout-results{margin-top:14px}.scout-results .card{margin-top:9px}.scout-results .small{line-height:1.6}
 </style>
 </head>
 <body>
@@ -231,7 +233,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
           <button type="button" class="secondary" id="scoutClearBtn">TEMİZLE</button>
         </div>
         <div id="scoutFilterSummary"></div>
-        <p class="scout-new-note">Oyuncu filtre ekranı hazır. Gerçek oyuncu arama sonuçları için OSM oyuncu veritabanı bağlantısı ayrıca gereklidir; bu dosyada canlı oyuncu verisi varmış gibi gösterilmiyor.</p>
+        <div id="scoutResults" class="scout-results"><p class="notice">Oyuncu aramak için filtrelerini seç.</p></div>
+        <p class="scout-new-note">Bu liste OSM DRİPKİNG ortak oyuncu veritabanındaki kayıtları gösterir. Veriler yönetici tarafından eklenir; otomatik canlı OSM verisi değildir.</p>
       </div>
     </section>
 
@@ -275,6 +278,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <p class="notice">Kayıtlı üyeleri görüntülemek için Firebase kullanıcı listesi açılır. Güvenlik nedeniyle tüm üyeleri tarayıcıdaki herkese açık uygulama kodundan çekmiyoruz.</p>
         <button id="openUsersBtn">KAYITLI ÜYELERİ GÖR</button>
         <div class="notice">Bu düğme Firebase Authentication kullanıcı ekranını açar. Üyeleri buradan görebilir ve hesap durumlarını yönetebilirsin.</div>
+      </div>
+      <div class="panel" id="scoutAdminPanel">
+        <h2>Kaşif Oyuncu Veritabanı</h2>
+        <p class="notice">Buraya eklenen oyuncular tüm uygulama üyelerinin Kaşif aramasında görünür.</p>
+        <label>Oyuncu adı</label><input id="newPlayerName" placeholder="Oyuncunun adı">
+        <div class="row">
+          <div><label>Mevki</label><select id="newPlayerPosition"><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select></div>
+          <div><label>Derece</label><input id="newPlayerPower" type="number" min="1" max="150" placeholder="Örn. 87"></div>
+        </div>
+        <div class="row">
+          <div><label>Yaş</label><input id="newPlayerAge" type="number" min="15" max="50" placeholder="Örn. 22"></div>
+          <div><label>Ülke</label><input id="newPlayerCountry" placeholder="Örn. Türkiye"></div>
+        </div>
+        <label>Oynadığı lig</label><input id="newPlayerLeague" placeholder="Örn. Premier League">
+        <label>Kulüp (isteğe bağlı)</label><input id="newPlayerClub" placeholder="Örn. Manchester City">
+        <button type="button" id="addPlayerBtn">OYUNCUYU VERİTABANINA EKLE</button>
+        <div id="playerAdminMessage" class="notice"></div>
       </div>
     </section>
   </div>
@@ -346,7 +366,9 @@ onAuthStateChanged(auth,user=>{
     const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
     $("adminLabel").classList.toggle("hidden",!isAdmin);
     $("adminTab").classList.toggle("hidden",!isAdmin);
+    $("scoutAdminPanel").classList.toggle("hidden",!isAdmin);
     if(stopTactics) stopTactics();
+    startPlayerListener();
     const q=query(collection(db,"tactics"),orderBy("createdAt","desc"));
     stopTactics=onSnapshot(q,snap=>{
       const list=$("sharedList");
@@ -498,6 +520,64 @@ $("backToFormations").onclick=()=>{
   $("formationMenu").classList.remove("hidden");
 };
 
+// Ortak oyuncu veritabanı: Firestore "players" koleksiyonu
+let scoutPlayers=[];
+let stopPlayers=null;
+function renderScoutPlayers(){
+  const box=$("scoutResults");
+  if(!box) return;
+  const pos=$("scoutPosition").value;
+  const pmin=Number($("scoutPowerMin").value||0), pmax=Number($("scoutPowerMax").value||999);
+  const amin=Number($("scoutAgeMin").value||0), amax=Number($("scoutAgeMax").value||999);
+  const country=$("scoutCountry").value.toLocaleLowerCase("tr-TR");
+  const league=$("scoutLeague").value.toLocaleLowerCase("tr-TR");
+  const found=scoutPlayers.filter(x=>
+    (!pos||x.position===pos) && Number(x.power)>=pmin && Number(x.power)<=pmax &&
+    Number(x.age)>=amin && Number(x.age)<=amax &&
+    (!country||(x.country||"").toLocaleLowerCase("tr-TR").includes(country)) &&
+    (!league||(x.league||"").toLocaleLowerCase("tr-TR").includes(league))
+  );
+  box.innerHTML="";
+  if(!found.length){
+    const msg=document.createElement("p");msg.className="notice";
+    msg.textContent=scoutPlayers.length?"Bu filtrelere uygun oyuncu bulunamadı.":"Veritabanında henüz oyuncu yok. Yönetici oyuncu eklediğinde burada görünecek.";
+    box.append(msg);return;
+  }
+  const count=document.createElement("p");count.className="notice";count.textContent=found.length+" oyuncu bulundu.";box.append(count);
+  found.forEach(x=>{
+    const card=document.createElement("div");card.className="card";
+    const title=document.createElement("b");title.textContent=x.name||"İsimsiz oyuncu";
+    const detail=document.createElement("div");detail.className="small";
+    detail.textContent=[x.position,x.power+" derece",x.age+" yaş",x.country,x.league,x.club].filter(Boolean).join(" • ");
+    card.append(title,detail);box.append(card);
+  });
+}
+function startPlayerListener(){
+  if(stopPlayers) stopPlayers();
+  stopPlayers=onSnapshot(collection(db,"players"),snap=>{
+    scoutPlayers=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderScoutPlayers();
+  },err=>{
+    const box=$("scoutResults");
+    if(box) box.textContent="Oyuncu veritabanına erişilemedi. Firebase Firestore güvenlik kuralları kontrol edilmeli: "+err.message;
+  });
+}
+$("addPlayerBtn").onclick=async()=>{
+  if(!currentUser || (currentUser.email||"").toLowerCase()!==ADMIN_EMAIL){alert("Bu işlem yalnızca yöneticiye açıktır.");return;}
+  const name=$("newPlayerName").value.trim();
+  const power=Number($("newPlayerPower").value), age=Number($("newPlayerAge").value);
+  const position=$("newPlayerPosition").value;
+  const country=$("newPlayerCountry").value.trim(), league=$("newPlayerLeague").value.trim(), club=$("newPlayerClub").value.trim();
+  const msg=$("playerAdminMessage");
+  if(!name||!power||!age||!country||!league){msg.textContent="Ad, derece, yaş, ülke ve lig alanlarını doldur.";return;}
+  if(power<1||power>150||age<15||age>50){msg.textContent="Derece veya yaş değeri geçerli aralıkta değil.";return;}
+  try{
+    await addDoc(collection(db,"players"),{name,position,power,age,country,league,club,createdAt:serverTimestamp(),createdBy:currentUser.uid});
+    ["newPlayerName","newPlayerPower","newPlayerAge","newPlayerCountry","newPlayerLeague","newPlayerClub"].forEach(id=>$(id).value="");
+    msg.textContent="Oyuncu ortak veritabanına eklendi.";
+  }catch(e){msg.textContent="Kayıt başarısız: "+e.message+". Firestore güvenlik kurallarında players yazma izni gerekebilir.";}
+};
+
 // OSM DRİPKİNG KAŞİF filtreleri
 function showScoutFilters(){
   const position=$("scoutPosition").value;
@@ -527,10 +607,11 @@ function showScoutFilters(){
     "Ülke: "+(country||"Tüm ülkeler"),
     "Oynadığı lig: "+(league||"Tüm ligler"),
     "",
-    "Filtrelerin kaydedildi. Oyuncu sonuçlarını göstermek için veritabanı bağlantısı gerekir."
+    "Veritabanındaki oyuncular aşağıda listeleniyor."
   ];
   $("scoutFilterSummary").style.display="block";
   $("scoutFilterSummary").textContent=lines.join("\n");
+  renderScoutPlayers();
 }
 $("scoutSearchBtn").onclick=showScoutFilters;
 $("scoutClearBtn").onclick=()=>{

@@ -53,6 +53,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .scout-admin-tools{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}
 @media(max-width:520px){.scout-source-grid,.scout-filter-grid{grid-template-columns:1fr}}
 
+
+/* OSM DRİPKİNG KAŞİF - özel filtre ekranı */
+.scout-new-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scout-new-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f5bd45,#a87518);color:#101827;font-size:24px}
+.scout-new-sub{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 17px}
+.scout-new-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scout-new-field{min-width:0;background:#0d192a;border:1px solid var(--line);border-radius:12px;padding:13px}
+.scout-new-field label{margin:0 0 8px;color:var(--gold);font-weight:800}
+.scout-new-field select,.scout-new-field input{margin:0}
+.scout-new-range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scout-new-field.full{grid-column:1/-1}
+.scout-new-actions{display:flex;gap:8px;margin-top:14px}
+.scout-new-actions button{flex:1;margin:0}
+#scoutFilterSummary{display:none;margin-top:13px;padding:13px;border:1px solid #806323;background:#211d12;border-radius:11px;color:#f5e5bd;font-size:13px;line-height:1.65;white-space:pre-line}
+.scout-new-note{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.55}
+@media(max-width:520px){.scout-new-grid{grid-template-columns:1fr}.scout-new-field.full{grid-column:auto}.scout-new-actions{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -113,59 +130,108 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
     <section class="page" id="page-scout">
       <div class="panel">
-        <h2>OSM KAŞİF – Dünya Oyuncu Veritabanı</h2>
-        <p class="notice">Tüm ülkeler ve liglerde oyuncu bulmak için canlı OSM oyuncu listelerine ulaşabilir veya güncel CSV/Excel oyuncu listesini uygulamaya aktararak aşağıdaki filtrelerle arayabilirsin.</p>
-        <div class="scout-source-grid">
-          <a class="scout-source" href="https://osmhelper.com/scout/" target="_blank" rel="noopener"><strong>🌍 OSM HELPER SCOUT</strong>70.000+ oyuncu • Ülke ve lig filtreleri</a>
-          <a class="scout-source" href="https://osmtacticsassistant.com/osm-scout" target="_blank" rel="noopener"><strong>🔎 OSM SCOUTLIST</strong>40.000+ oyuncu • Detaylı filtreler</a>
+        <div class="scout-new-head">
+          <div class="scout-new-icon">🧭</div>
+          <div>
+            <h2 style="margin:0">OSM DRİPKİNG KAŞİF</h2>
+            <div class="small">Oyuncunu özelliklerine göre keşfet.</div>
+          </div>
         </div>
-        <div class="notice">Canlı veri siteleri bağımsız kaynaklardır; uygulamaya otomatik veri aktarımı yapmazlar. Aşağıdaki yerel arama, içe aktardığın oyuncu dosyasında çalışır.</div>
-      </div>
-      <div class="panel">
-        <h2>Oyuncu Ara ve Filtrele</h2>
-        <label>Oyuncu adı</label><input id="scoutSearchName" placeholder="Örn. Haaland, Yamal, Arda Güler">
-        <div class="scout-filter-grid">
-          <div><label>Ülke / Milliyet</label><input id="scoutCountry" placeholder="Örn. Türkiye, Brezilya"></div>
-          <div><label>Lig</label><input id="scoutLeague" placeholder="Örn. Süper Lig, Premier League"></div>
-          <div><label>Kulüp</label><input id="scoutClub" placeholder="Örn. Fenerbahçe"></div>
-          <div><label>Mevki</label><select id="scoutPosition"><option value="">Tüm mevkiler</option><option>Forvet</option><option>Orta saha</option><option>Defans</option><option>Kaleci</option></select></div>
-          <div><label>En az yaş</label><input id="scoutAgeMin" type="number" min="15" max="50" placeholder="15"></div>
-          <div><label>En fazla yaş</label><input id="scoutAgeMax" type="number" min="15" max="50" placeholder="40"></div>
-          <div><label>En az güç</label><input id="scoutPowerMin" type="number" min="1" max="150" placeholder="Örn. 80"></div>
-          <div><label>En fazla güç</label><input id="scoutPowerMax" type="number" min="1" max="150" placeholder="Örn. 110"></div>
-          <div><label>En az değer</label><input id="scoutValueMin" type="number" min="0" step="0.1" placeholder="Örn. 1"></div>
-          <div><label>En fazla değer</label><input id="scoutValueMax" type="number" min="0" step="0.1" placeholder="Örn. 50"></div>
+        <p class="scout-new-sub">Aradığın oyuncunun mevkiini, gücünü, yaşını, ülkesini ve oynadığı ligi seç.</p>
+
+        <div class="scout-new-grid">
+          <div class="scout-new-field">
+            <label for="scoutPosition">⚽ MEVKİ / POZİSYON</label>
+            <select id="scoutPosition">
+              <option value="">Tüm mevkiler</option>
+              <option value="Kaleci">Kaleci</option>
+              <option value="Defans">Defans</option>
+              <option value="Orta saha">Orta saha</option>
+              <option value="Forvet">Forvet</option>
+            </select>
+          </div>
+
+          <div class="scout-new-field">
+            <label>⭐ DERECE ARALIĞI</label>
+            <div class="scout-new-range">
+              <input id="scoutPowerMin" type="number" min="1" max="150" placeholder="En az">
+              <input id="scoutPowerMax" type="number" min="1" max="150" placeholder="En çok">
+            </div>
+          </div>
+
+          <div class="scout-new-field">
+            <label>🎂 YAŞ ARALIĞI</label>
+            <div class="scout-new-range">
+              <input id="scoutAgeMin" type="number" min="15" max="50" placeholder="Min. yaş">
+              <input id="scoutAgeMax" type="number" min="15" max="50" placeholder="Maks. yaş">
+            </div>
+          </div>
+
+          <div class="scout-new-field">
+            <label for="scoutCountry">🌍 ÜLKE / BAYRAK</label>
+            <select id="scoutCountry">
+              <option value="">🌐 Tüm ülkeler</option>
+              <option value="Türkiye">🇹🇷 Türkiye</option>
+              <option value="Almanya">🇩🇪 Almanya</option>
+              <option value="İngiltere">🏴 İngiltere</option>
+              <option value="Fransa">🇫🇷 Fransa</option>
+              <option value="İspanya">🇪🇸 İspanya</option>
+              <option value="İtalya">🇮🇹 İtalya</option>
+              <option value="Portekiz">🇵🇹 Portekiz</option>
+              <option value="Hollanda">🇳🇱 Hollanda</option>
+              <option value="Belçika">🇧🇪 Belçika</option>
+              <option value="Brezilya">🇧🇷 Brezilya</option>
+              <option value="Arjantin">🇦🇷 Arjantin</option>
+              <option value="Uruguay">🇺🇾 Uruguay</option>
+              <option value="Kolombiya">🇨🇴 Kolombiya</option>
+              <option value="Şili">🇨🇱 Şili</option>
+              <option value="Hırvatistan">🇭🇷 Hırvatistan</option>
+              <option value="Sırbistan">🇷🇸 Sırbistan</option>
+              <option value="İsviçre">🇨🇭 İsviçre</option>
+              <option value="Avusturya">🇦🇹 Avusturya</option>
+              <option value="Danimarka">🇩🇰 Danimarka</option>
+              <option value="İsveç">🇸🇪 İsveç</option>
+              <option value="Norveç">🇳🇴 Norveç</option>
+              <option value="Polonya">🇵🇱 Polonya</option>
+              <option value="Ukrayna">🇺🇦 Ukrayna</option>
+              <option value="Çekya">🇨🇿 Çekya</option>
+              <option value="Japonya">🇯🇵 Japonya</option>
+              <option value="Güney Kore">🇰🇷 Güney Kore</option>
+              <option value="Fas">🇲🇦 Fas</option>
+              <option value="Senegal">🇸🇳 Senegal</option>
+              <option value="Nijerya">🇳🇬 Nijerya</option>
+              <option value="Fildişi Sahili">🇨🇮 Fildişi Sahili</option>
+              <option value="Mısır">🇪🇬 Mısır</option>
+              <option value="ABD">🇺🇸 ABD</option>
+              <option value="Meksika">🇲🇽 Meksika</option>
+              <option value="Kanada">🇨🇦 Kanada</option>
+              <option value="Avustralya">🇦🇺 Avustralya</option>
+            </select>
+          </div>
+
+          <div class="scout-new-field full">
+            <label for="scoutLeague">🏆 OYNADIĞI LİG</label>
+            <select id="scoutLeague">
+              <option value="">Tüm ligler</option>
+              <option value="Süper Lig">🇹🇷 Süper Lig</option>
+              <option value="Premier League">🏴 Premier League</option>
+              <option value="La Liga">🇪🇸 La Liga</option>
+              <option value="Serie A">🇮🇹 Serie A</option>
+              <option value="Bundesliga">🇩🇪 Bundesliga</option>
+              <option value="Ligue 1">🇫🇷 Ligue 1</option>
+              <option value="Primeira Liga">🇵🇹 Portekiz Ligi</option>
+              <option value="Eredivisie">🇳🇱 Hollanda Ligi</option>
+              <option value="Diğer">🌍 Diğer ligler</option>
+            </select>
+          </div>
         </div>
-        <div class="row" style="margin-top:12px">
-          <button id="scoutSearchBtn">OYUNCU BUL</button>
-          <button class="secondary" id="scoutClearBtn">FİLTRELERİ TEMİZLE</button>
+
+        <div class="scout-new-actions">
+          <button type="button" id="scoutSearchBtn">FİLTRELERİ UYGULA</button>
+          <button type="button" class="secondary" id="scoutClearBtn">TEMİZLE</button>
         </div>
-        <div class="scout-results-head"><b>Arama Sonuçları</b><span id="scoutCount" class="small">Henüz veri yüklenmedi</span></div>
-        <div id="scoutDatabaseResults" class="notice">Oyuncu listesi eklediğinde sonuçlar burada görünecek.</div>
-      </div>
-      <div class="panel">
-        <h2>Oyuncu Veritabanını Güncelle</h2>
-        <p class="notice">CSV veya Excel (.xlsx) dosyanı buradan seç. Dosyada oyuncu adı, ülke, lig, kulüp, mevki, yaş, güç ve değer sütunları bulunabilir. Sütun adları Türkçe veya İngilizce olabilir.</p>
-        <label>Oyuncu listesi dosyası</label><input id="scoutFileInput" type="file" accept=".csv,.xlsx,.xls">
-        <button id="scoutImportBtn">DOSYAYI İÇE AKTAR</button>
-        <button class="secondary" id="scoutSampleBtn">ÖRNEK CSV ŞABLONUNU İNDİR</button>
-        <div id="scoutImportMessage" class="notice">Henüz dosya yüklenmedi.</div>
-        <div class="scout-admin-tools">
-          <button class="danger" id="scoutDeleteDataBtn">BU CİHAZDAKİ OYUNCU VERİSİNİ SİL</button>
-          <p class="scout-muted">İçe aktarılan liste bu cihazın tarayıcısında saklanır. Diğer üyelerin cihazlarında görünmesi için aynı veri dosyasının onların cihazlarına da aktarılması gerekir. Canlı kaynak bağlantıları ise herkes tarafından açılabilir.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>Oyuncu Değerlendirme</h2>
-        <p class="notice">Veritabanında bulduğun oyuncuyu burada ayrıca değerlendirebilirsin.</p>
-        <label>Oyuncu adı</label><input id="playerName" placeholder="Oyuncu adı">
-        <div class="row">
-          <div><label>Oyuncu mevkisi</label><select id="playerPos"><option>Forvet</option><option>Orta saha</option><option>Defans</option><option>Kaleci</option></select></div>
-          <div><label>Genel gücü</label><input id="playerPower" type="number" min="1" max="150" placeholder="Örn. 95"></div>
-        </div>
-        <label>Yaş</label><input id="playerAge" type="number" min="15" max="50" placeholder="Örn. 22">
-        <button id="scoutBtn">OYUNCUYU DEĞERLENDİR</button>
-        <div id="scoutResult" class="notice"></div>
+        <div id="scoutFilterSummary"></div>
+        <p class="scout-new-note">Oyuncu filtre ekranı hazır. Gerçek oyuncu arama sonuçları için OSM oyuncu veritabanı bağlantısı ayrıca gereklidir; bu dosyada canlı oyuncu verisi varmış gibi gösterilmiyor.</p>
       </div>
     </section>
 
@@ -214,8 +280,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
 </main>
 <footer>OSM DRİPKİNG TACTICS • Yönetim ve paylaşım merkezi</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -434,173 +498,46 @@ $("backToFormations").onclick=()=>{
   $("formationMenu").classList.remove("hidden");
 };
 
-$("scoutBtn").onclick=()=>{
-  const name=$("playerName").value.trim(), pos=$("playerPos").value, power=Number($("playerPower").value), age=Number($("playerAge").value);
-  if(!name||!power||!age){$("scoutResult").textContent="Oyuncu adı, güç ve yaş bilgilerini doldur.";return;}
-  let verdict=power>=95?"Çok güçlü aday":power>=85?"İyi seviyede":power>=75?"Geliştirilebilir":"Düşük güç seviyesi";
-  if(age<=23)verdict+=" • Genç oyuncu avantajı";
-  $("scoutResult").textContent=`${name} (${pos}) — ${power} güç, ${age} yaş. Değerlendirme: ${verdict}.`;
-};
+// OSM DRİPKİNG KAŞİF filtreleri
+function showScoutFilters(){
+  const position=$("scoutPosition").value;
+  const powerMin=$("scoutPowerMin").value;
+  const powerMax=$("scoutPowerMax").value;
+  const ageMin=$("scoutAgeMin").value;
+  const ageMax=$("scoutAgeMax").value;
+  const country=$("scoutCountry").value;
+  const league=$("scoutLeague").value;
 
-// Kaşif veritabanı: CSV/XLSX içe aktarma ve çoklu filtreleme.
-const SCOUT_STORAGE_KEY="osm_dripking_scout_players_v1";
-let scoutPlayers=[];
-const scoutAliases={
-  name:["name","player","player name","playername","oyuncu","oyuncu adı","ad soyad","isim","title"],
-  country:["country","nationality","nation","ülke","milliyet","uyruk"],
-  league:["league","competition","lig","turnuva"],
-  club:["club","team","team name","club name","kulüp","takım"],
-  position:["position","pos","mevki","pozisyon"],
-  age:["age","yaş"],
-  power:["rating","quality","overall","ovr","power","güç","genel güç","puan"],
-  value:["value","price","market value","değer","piyasa değeri","fiyat"]
-};
-function scoutNorm(v){return String(v??"").trim().toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function scoutNum(v){
-  if(typeof v==="number") return v;
-  const s=String(v??"").trim().replace(/\s/g,"").replace(/[€$£]/g,"").replace(/,/g,".");
-  const m=s.match(/-?\d+(?:\.\d+)?/); return m?Number(m[0]):NaN;
-}
-function scoutHeaderMap(headers){
-  const normalized=headers.map(h=>scoutNorm(h).replace(/[_-]/g," "));
-  const map={};
-  for(const key of Object.keys(scoutAliases)){
-    const idx=normalized.findIndex(h=>scoutAliases[key].some(a=>scoutNorm(a).replace(/[_-]/g," ")===h));
-    if(idx>=0)map[key]=idx;
+  if(powerMin && powerMax && Number(powerMin)>Number(powerMax)){
+    $("scoutFilterSummary").style.display="block";
+    $("scoutFilterSummary").textContent="Derece aralığında minimum değer maksimum değerden büyük olamaz.";
+    return;
   }
-  return map;
+  if(ageMin && ageMax && Number(ageMin)>Number(ageMax)){
+    $("scoutFilterSummary").style.display="block";
+    $("scoutFilterSummary").textContent="Yaş aralığında minimum yaş maksimum yaştan büyük olamaz.";
+    return;
+  }
+
+  const lines=[
+    "SEÇİLEN KAŞİF FİLTRELERİ",
+    "Mevki: "+(position||"Tüm mevkiler"),
+    "Derece: "+(powerMin||"Fark etmez")+" – "+(powerMax||"Fark etmez"),
+    "Yaş aralığı: "+(ageMin||"Fark etmez")+" – "+(ageMax||"Fark etmez"),
+    "Ülke: "+(country||"Tüm ülkeler"),
+    "Oynadığı lig: "+(league||"Tüm ligler"),
+    "",
+    "Filtrelerin kaydedildi. Oyuncu sonuçlarını göstermek için veritabanı bağlantısı gerekir."
+  ];
+  $("scoutFilterSummary").style.display="block";
+  $("scoutFilterSummary").textContent=lines.join("\n");
 }
-function scoutConvertRows(rows){
-  if(!rows.length)return [];
-  const headers=rows[0].map(x=>String(x??"").trim());
-  const map=scoutHeaderMap(headers);
-  if(map.name===undefined) throw new Error("Oyuncu adı sütunu bulunamadı. 'Oyuncu adı' veya 'Player Name' başlığı kullan.");
-  return rows.slice(1).map(row=>{
-    const get=k=>map[k]===undefined?"":row[map[k]];
-    return {
-      name:String(get("name")??"").trim(),
-      country:String(get("country")??"").trim(),
-      league:String(get("league")??"").trim(),
-      club:String(get("club")??"").trim(),
-      position:String(get("position")??"").trim(),
-      age:scoutNum(get("age")),
-      power:scoutNum(get("power")),
-      value:scoutNum(get("value"))
-    };
-  }).filter(p=>p.name);
-}
-function scoutLoadSaved(){
-  try{
-    const saved=localStorage.getItem(SCOUT_STORAGE_KEY);
-    scoutPlayers=saved?JSON.parse(saved):[];
-  }catch(e){scoutPlayers=[];}
-  $("scoutCount").textContent=scoutPlayers.length?`${scoutPlayers.length.toLocaleString("tr-TR")} oyuncu kayıtlı`:"Henüz veri yüklenmedi";
-  scoutRender();
-}
-function scoutPositionGroup(v){
-  const s=scoutNorm(v);
-  if(/kaleci|goalkeeper|keeper|\bgk\b/.test(s))return "kaleci";
-  if(/defans|defender|defence|defense|\b(cb|lb|rb|lwb|rwb|df)\b/.test(s))return "defans";
-  if(/orta|midfield|midfielder|\b(cm|dm|am|lm|rm|mf)\b/.test(s))return "orta saha";
-  if(/forvet|forward|striker|attack|\b(st|cf|lw|rw|lf|rf)\b/.test(s))return "forvet";
-  return s;
-}
-function scoutRender(){
-  const q=scoutNorm($("scoutSearchName").value);
-  const country=scoutNorm($("scoutCountry").value), league=scoutNorm($("scoutLeague").value), club=scoutNorm($("scoutClub").value);
-  const pos=scoutNorm($("scoutPosition").value);
-  const amin=scoutNum($("scoutAgeMin").value), amax=scoutNum($("scoutAgeMax").value);
-  const pmin=scoutNum($("scoutPowerMin").value), pmax=scoutNum($("scoutPowerMax").value);
-  const vmin=scoutNum($("scoutValueMin").value), vmax=scoutNum($("scoutValueMax").value);
-  const matches=scoutPlayers.filter(p=>
-    (!q||scoutNorm(p.name).includes(q))&&(!country||scoutNorm(p.country).includes(country))&&
-    (!league||scoutNorm(p.league).includes(league))&&(!club||scoutNorm(p.club).includes(club))&&
-    (!pos||scoutPositionGroup(p.position)===pos)&&
-    (!Number.isFinite(amin)||(Number.isFinite(p.age)&&p.age>=amin))&&(!Number.isFinite(amax)||(Number.isFinite(p.age)&&p.age<=amax))&&
-    (!Number.isFinite(pmin)||(Number.isFinite(p.power)&&p.power>=pmin))&&(!Number.isFinite(pmax)||(Number.isFinite(p.power)&&p.power<=pmax))&&
-    (!Number.isFinite(vmin)||(Number.isFinite(p.value)&&p.value>=vmin))&&(!Number.isFinite(vmax)||(Number.isFinite(p.value)&&p.value<=vmax))
-  );
-  $("scoutCount").textContent=`${matches.length.toLocaleString("tr-TR")} / ${scoutPlayers.length.toLocaleString("tr-TR")} oyuncu`;
-  const target=$("scoutDatabaseResults");target.innerHTML="";
-  if(!scoutPlayers.length){target.textContent="Önce CSV veya Excel oyuncu listesi yükle. Canlı OSM veritabanları yukarıdaki bağlantılarda açılır.";return;}
-  if(!matches.length){target.textContent="Bu filtrelerle oyuncu bulunamadı. Filtreleri genişletmeyi dene.";return;}
-  matches.slice(0,100).forEach(p=>{
-    const card=document.createElement("div");card.className="scout-player";
-    const top=document.createElement("div");top.className="scout-player-top";
-    const name=document.createElement("b");name.textContent=p.name;
-    const rating=document.createElement("span");rating.className="scout-rating";rating.textContent=Number.isFinite(p.power)?p.power:"—";
-    top.append(name,rating);card.append(top);
-    const chips=[p.position,p.country,p.league,p.club,Number.isFinite(p.age)?`${p.age} yaş`:"",Number.isFinite(p.value)?`Değer: ${p.value}`:""].filter(Boolean);
-    const details=document.createElement("div");details.className="scout-muted";
-    chips.forEach(c=>{const chip=document.createElement("span");chip.className="scout-chip";chip.textContent=c;details.append(chip);});
-    card.append(details);
-    const use=document.createElement("button");use.className="secondary";use.textContent="DEĞERLENDİRMEYE AKTAR";
-    use.onclick=()=>{$("playerName").value=p.name;$("playerPos").value=scoutMapPosition(p.position);$("playerPower").value=Number.isFinite(p.power)?p.power:"";$("playerAge").value=Number.isFinite(p.age)?p.age:"";$("playerName").scrollIntoView({behavior:"smooth",block:"center"});};
-    card.append(use);target.append(card);
-  });
-  if(matches.length>100){const note=document.createElement("p");note.className="scout-muted";note.textContent="İlk 100 sonuç gösteriliyor. Daha dar filtre kullanarak aramayı hassaslaştır.";target.append(note);}
-}
-function scoutMapPosition(v){
-  const s=scoutNorm(v);
-  if(/kaleci|goalkeeper|keeper|gk/.test(s))return "Kaleci";
-  if(/defans|defender|defence|defense|cb|lb|rb|df/.test(s))return "Defans";
-  if(/orta|midfield|midfielder|cm|dm|am|mf/.test(s))return "Orta saha";
-  return "Forvet";
-}
-$("scoutSearchBtn").onclick=scoutRender;
+$("scoutSearchBtn").onclick=showScoutFilters;
 $("scoutClearBtn").onclick=()=>{
-  ["scoutSearchName","scoutCountry","scoutLeague","scoutClub","scoutAgeMin","scoutAgeMax","scoutPowerMin","scoutPowerMax","scoutValueMin","scoutValueMax"].forEach(id=>$(id).value="");
-  $("scoutPosition").value="";scoutRender();
+  ["scoutPosition","scoutPowerMin","scoutPowerMax","scoutAgeMin","scoutAgeMax","scoutCountry","scoutLeague"].forEach(id=>$(id).value="");
+  $("scoutFilterSummary").style.display="none";
+  $("scoutFilterSummary").textContent="";
 };
-["scoutSearchName","scoutCountry","scoutLeague","scoutClub","scoutAgeMin","scoutAgeMax","scoutPowerMin","scoutPowerMax","scoutValueMin","scoutValueMax","scoutPosition"].forEach(id=>{
-  $(id).addEventListener("keydown",e=>{if(e.key==="Enter")scoutRender();});
-});
-$("scoutImportBtn").onclick=async()=>{
-  const file=$("scoutFileInput").files[0];
-  if(!file){$("scoutImportMessage").textContent="Önce CSV veya Excel dosyası seç.";return;}
-  try{
-    let rows=[];
-    if(/\.csv$/i.test(file.name)){
-      const raw=await file.text();
-      const first=(raw.split(/\r?\n/)[0]||"");
-      const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
-      rows=raw.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean).map(line=>{
-        const out=[];let cur="",quoted=false;
-        for(let i=0;i<line.length;i++){
-          const ch=line[i];
-          if(ch==='"'&&line[i+1]==='"'&&quoted){cur+='"';i++;}
-          else if(ch==='"')quoted=!quoted;
-          else if(ch===delimiter&&!quoted){out.push(cur);cur="";}
-          else cur+=ch;
-        }
-        out.push(cur);return out;
-      });
-    }else{
-      if(!window.XLSX) throw new Error("Excel okuyucusu yüklenemedi. CSV dosyası kullanabilirsin.");
-      const data=await file.arrayBuffer(), workbook=XLSX.read(data,{type:"array"});
-      const sheet=workbook.Sheets[workbook.SheetNames[0]];
-      rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
-    }
-    const imported=scoutConvertRows(rows);
-    if(!imported.length)throw new Error("Dosyada oyuncu satırı bulunamadı.");
-    scoutPlayers=imported;
-    localStorage.setItem(SCOUT_STORAGE_KEY,JSON.stringify(scoutPlayers));
-    $("scoutImportMessage").textContent=`Başarılı! ${imported.length.toLocaleString("tr-TR")} oyuncu bu cihazda kaydedildi.`;
-    $("scoutCount").textContent=`${scoutPlayers.length.toLocaleString("tr-TR")} oyuncu kayıtlı`;
-    scoutRender();
-  }catch(e){$("scoutImportMessage").textContent="Dosya okunamadı: "+e.message;}
-};
-$("scoutSampleBtn").onclick=()=>{
-  const csv="Oyuncu Adı,Ülke,Lig,Kulüp,Mevki,Yaş,Güç,Değer\\nErling Haaland,Norveç,Premier League,Manchester City,Forvet,25,93,180";
-  const blob=new Blob(["\\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="osm-kasif-ornek-sablon.csv";a.click();URL.revokeObjectURL(url);
-};
-$("scoutDeleteDataBtn").onclick=()=>{
-  if(confirm("Bu cihazda kayıtlı oyuncu listesini silmek istiyor musun?")){
-    localStorage.removeItem(SCOUT_STORAGE_KEY);scoutPlayers=[];$("scoutImportMessage").textContent="Oyuncu verisi bu cihazdan silindi.";scoutLoadSaved();
-  }
-};
-scoutLoadSaved();
 
 const players=["Hasan Akkurt 27","ozgurrtekinnn","Ozi16","VeyselAcar1907","ҜIMSΞ GФЯMΞDΞИ","Taçsızkral1995","Senol3407","Runner11","CAKIROGLU 27","Brf532","Can0778","R4MOO","SKPrometheusQQ","Muhammedaltn01","Uğur Akbulutt","Ferhat6327","ERDOĞAN FK55","RİCARDO BATU","Emre Ertuğrul 42"];
 players.forEach(name=>{const d=document.createElement("div");d.className="card";d.textContent="⚽ "+name;$("teamList").append(d);});

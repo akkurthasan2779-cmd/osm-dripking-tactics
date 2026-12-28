@@ -1,130 +1,368 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b12">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>OSM DRİPKİNG TACTICS</title>
 <style>
-:root{--bg:#080a10;--panel:#111722;--panel2:#171f2d;--line:#34313a;--gold:#f6c453;--red:#e43b45;--text:#f7f4ed;--muted:#a9afbd}
-*{box-sizing:border-box}
-body{margin:0;color:var(--text);font:15px system-ui,Arial;background:radial-gradient(ellipse at 50% -15%,#75491d 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#591922 0,transparent 35%),radial-gradient(ellipse at 0% 75%,#182c49 0,transparent 32%),linear-gradient(145deg,#080a10,#101522 60%,#090a0f);min-height:100vh;background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(115deg,transparent 47%,#f6c45322 49%,transparent 51%);background-size:140px 140px;z-index:-1}
-header{position:relative;overflow:hidden;padding:30px 14px 25px;text-align:center;background:linear-gradient(110deg,#090b10f2,#28190cf0,#310e14ed,#090b10f2);border-bottom:1px solid #a77a31;box-shadow:0 8px 40px #000b,inset 0 -1px #f6c45344}
-header:before,header:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(55px);opacity:.28;pointer-events:none}
-header:before{background:#ffbf43;left:8%;top:-120px}header:after{background:#d52236;right:8%;top:-120px}
-.logo{position:relative;font-size:clamp(22px,5vw,36px);font-weight:1000;letter-spacing:1.5px;color:var(--gold);text-shadow:0 0 8px #f6c453aa,0 0 25px #e43b4580,0 0 42px #f6c45344}.logo span{color:#fff}
-header p{position:relative;margin:8px 0 0;color:#e5d4b0;font-size:12px;letter-spacing:2px;font-weight:800}
-main{max-width:1020px;margin:auto;padding:14px}
-.panel{position:relative;background:linear-gradient(145deg,#171e2bf5,#0e131df5);border:1px solid #66512f;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 36px #0009,inset 0 1px #ffffff12}
-h2{font-size:19px;color:var(--gold);margin:0 0 13px;text-shadow:0 0 12px #f6c45333}h3{margin:0 0 10px}
-label{display:block;color:#e1c98e;font-size:13px;margin:11px 0 6px;font-weight:750}
-input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #4b5362;background:linear-gradient(145deg,#080d16,#111a28);color:#fff;font-size:15px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6c45325,0 0 18px #f6c45318}
-textarea{min-height:85px}
-button{border:1px solid #ffe29a;background:linear-gradient(135deg,#ffe08a,#d69b2e);color:#17120a;font-weight:950;padding:12px 15px;border-radius:11px;cursor:pointer;margin:5px 4px 3px 0;box-shadow:0 4px 16px #0007,0 0 14px #f6c45318;transition:transform .15s,filter .15s}
-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
-button.secondary,nav button{background:linear-gradient(135deg,#303b4e,#1b2432);color:#fff;border:1px solid #596477;box-shadow:none}
-button.danger{background:#84252d;color:white;border-color:#c84a52}
-button:active{transform:scale(.98)}button:disabled{opacity:.5}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 0 14px;position:sticky;top:0;z-index:5;background:#0b0e16ed;backdrop-filter:blur(14px);border-bottom:1px solid #3b3426}
-nav button{white-space:nowrap;font-size:12px;margin:0;padding:10px 13px}
-nav button.active{background:linear-gradient(135deg,#ffe08a,#d69b2e);color:#17120a;border-color:#ffe08a;box-shadow:0 0 18px #f6c45344}
-.page{display:none}.page.active{display:block}.hidden{display:none!important}
-.notice,.small{color:var(--muted);font-size:12px;line-height:1.6}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:linear-gradient(145deg,#1b2534,#101722);border:1px solid #3f4b60;border-radius:14px;padding:14px;margin:10px 0;box-shadow:inset 0 1px #ffffff0a,0 7px 18px #0004}
-.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:linear-gradient(145deg,#171b22,#0b111b);border:1px solid #806323;border-radius:13px;padding:14px;text-align:center;box-shadow:0 0 20px #f6c4530d}.stat b{display:block;color:var(--gold);font-size:24px}
-.formation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.formation-tile{min-height:65px;font-size:18px}
-.backbtn{background:#303b4e;color:#fff;border-color:#596477}
-.tag{display:inline-block;background:#5a4520;color:#ffe4a0;padding:4px 8px;border-radius:30px;font-size:11px;font-weight:800}
-.tactictext{white-space:pre-wrap;line-height:1.6;margin-top:9px}
-.vote-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.vote-btn{background:#29384b;color:#fff;border:1px solid #506078;box-shadow:none}.active-like{background:#17643e!important}.active-dislike{background:#872b32!important}
-.scout-intro{padding:14px 15px;margin:10px 0 15px;border-radius:13px;border:1px solid #735b2b;background:linear-gradient(110deg,#251d10,#17151a 65%,#241116);color:#ead8ae;line-height:1.55}
-.scout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{background:linear-gradient(145deg,#101927,#0a1019);border:1px solid #465064;padding:13px;border-radius:13px;box-shadow:inset 0 1px #ffffff09}
-.field.full{grid-column:1/-1}.field label{margin:0 0 8px;color:var(--gold);font-weight:900;letter-spacing:.2px}
-.field select{border-color:#596174}
-.scout-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
-.scout-actions button{flex:1;min-width:135px}
-#scoutFilterSummary{display:none;white-space:pre-line;background:linear-gradient(110deg,#251d10,#17151a);border:1px solid #806323;border-radius:11px;padding:12px;color:#ffe6ae;margin-top:12px;font-size:13px}
-#scoutResults{margin-top:12px}
-.scout-result{border-color:#66512f;background:linear-gradient(130deg,#1a2431,#111722 70%,#201710)}
-.scout-result b{color:#ffe09a;font-size:16px}
-footer{text-align:center;color:#8e95a3;padding:22px;font-size:12px}
-@media(min-width:700px){.formation-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.row,.scout-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.logo{font-size:22px}main{padding:10px}.panel{padding:14px}.scout-actions{display:grid;grid-template-columns:1fr 1fr}}
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#1b2b43;--line:#2b3d58;--txt:#f4f7fb;--muted:#a9b8cc;--gold:#f5bd45;--blue:#3b82f6;--red:#ef4444;--green:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08101d,#101c30);color:var(--txt);font:15px Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:#101827;border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px;color:var(--gold)}header p{margin:7px 0 0;color:var(--muted);font-size:13px}
+main{max-width:900px;margin:auto;padding:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:13px 0;box-shadow:0 8px 24px #0003}
+h2,h3{margin:0 0 12px}h2{font-size:19px;color:var(--gold)}h3{font-size:16px}
+label{display:block;margin:10px 0 6px;color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;background:#0b1525;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:12px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button,.linkbtn{border:0;border-radius:9px;padding:12px 14px;font-weight:800;cursor:pointer;background:var(--gold);color:#151515;margin:5px 4px 3px 0}
+button.secondary{background:#263a56;color:#fff}button.danger{background:#7f1d1d;color:#fff}button:disabled{opacity:.5}
+nav{display:flex;gap:7px;overflow:auto;padding:9px 0 12px}
+nav button{white-space:nowrap;background:#22344e;color:#fff;font-size:12px;padding:10px}
+nav button.active{background:var(--gold);color:#111}
+.page{display:none}.page.active{display:block}
+.notice{color:var(--muted);font-size:13px;line-height:1.5;margin-top:9px}
+.hidden{display:none!important}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0b1525;border:1px solid var(--line);padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--gold);margin-bottom:4px}
+.card{background:#0d192a;border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0}
+.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tag{font-size:11px;color:#111;background:var(--gold);padding:4px 7px;border-radius:20px;font-weight:bold}
+.small{font-size:12px;color:var(--muted)}.tactictext{white-space:pre-wrap;line-height:1.55;margin-top:10px}
+a{color:#8dbbff;word-break:break-word}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.logo{font-size:22px}}
 </style>
 </head>
 <body>
-<header><div class="logo">⚽ OSM <span>DRİPKİNG</span> TACTICS</div><p>TAKTİK MERKEZİ • KAŞİF • TOPLULUK</p></header>
+<header>
+  <div class="logo">OSM DRİPKİNG TACTICS</div>
+  <p>DRİPKİNG ekibinin taktik paylaşım merkezi</p>
+</header>
 <main>
-<section class="panel" id="authPanel">
-<div id="loggedOut"><h2>Üye Girişi</h2><label>E-posta adresin</label><input id="email" type="email" autocomplete="email" placeholder="ornek@mail.com"><label>Şifren</label><input id="password" type="password" autocomplete="current-password" placeholder="En az 6 karakter"><button id="registerBtn">ÜYE OL</button><button class="secondary" id="loginBtn">GİRİŞ YAP</button><div class="notice" id="authMessage">E-posta ve şifre yeterli. OSM kullanıcı adı istenmez.</div></div>
-<div id="loggedIn" class="hidden"><div class="cardhead"><div><b>Hoş geldin!</b><div id="currentName" class="small"></div></div><button class="secondary" id="logoutBtn">ÇIKIŞ</button></div><div id="adminLabel" class="notice hidden">Yönetici hesabıyla giriş yaptın.</div></div>
-</section>
-<div id="appArea" class="hidden">
-<nav>
-<button class="active" data-page="counter">Rakibe Karşı</button><button data-page="ready">Hazır Taktikler</button><button data-page="scout">OSM KAŞİF</button><button data-page="guide">Rehber</button><button data-page="members">DRİPKİNG</button><button data-page="shared">Üye Taktikleri</button><button data-page="missions">Görevler</button><button data-page="admin" id="adminTab" class="hidden">Yönetici</button>
-</nav>
-<section class="page active" id="page-counter"><div class="panel"><h2>🔥 Rakibe Karşı Taktik</h2>
-<label>Rakibin dizilişi</label><select id="opponent"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option></select>
-<div class="row"><div><label>Maç nerede?</label><select id="venue"><option>İç saha</option><option>Deplasman</option></select></div><div><label>Hakem</label><select id="referee"><option>Yeşil</option><option>Mavi</option><option>Sarı</option><option>Kırmızı</option></select></div></div>
-<label>Takım gücü</label><select id="strength"><option value="strong">Ben daha güçlüyüm</option><option value="equal">Takımlar denk</option><option value="weak">Rakip daha güçlü</option></select><button id="counterBtn">TAKTİĞİ HESAPLA</button><div id="counterResult" class="card hidden"></div><p class="notice">Taktik önerisidir; maç sonucu garanti edilemez.</p></div></section>
-<section class="page" id="page-ready"><div class="panel"><h2>🏆 Hazır Taktikler</h2><p class="notice">Dizilişi seç, o dizilişe uygun hazır planları görüntüle.</p><div id="formationMenu" class="formation-grid"></div><div id="formationDetail" class="hidden"><button class="backbtn" id="backToFormations">← DİZİLİŞLERE DÖN</button><h3 id="selectedFormationTitle"></h3><div id="readyList"></div></div></div></section>
+  <section class="panel" id="authPanel">
+    <div id="loggedOut">
+      <h2>Üye Girişi</h2>
+      <label>E-posta adresin</label><input id="email" type="email" autocomplete="email" placeholder="ornek@mail.com">
+      <label>Şifren</label><input id="password" type="password" autocomplete="current-password" placeholder="En az 6 karakter">
+      <button id="registerBtn">E-POSTA İLE ÜYE OL</button>
+      <button class="secondary" id="loginBtn">GİRİŞ YAP</button>
+      <div class="notice" id="authMessage">Üye olmak veya giriş yapmak için e-posta ve şifren yeterli. OSM kullanıcı adı istenmez.</div>
+    </div>
+    <div id="loggedIn" class="hidden">
+      <div class="cardhead"><div><b>Hoş geldin!</b><div id="currentName" class="small"></div></div><button class="secondary" id="logoutBtn">ÇIKIŞ</button></div>
+      <div id="adminLabel" class="notice hidden">Yönetici hesabıyla giriş yaptın.</div>
+    </div>
+  </section>
 
-<section class="page" id="page-scout">
-<div class="panel">
-<h2>🧭 OSM DRİPKİNG KAŞİF</h2>
-<div class="scout-intro">⭐ Oyuncu havuzunda mevki, ülke, lig, güç ve yaş filtreleriyle arama yap. İstediğin seçenekleri belirle ve oyuncuları listele.</div>
-<div class="scout-grid">
-<div class="field"><label>⚽ Mevki</label><select id="scoutPosition"><option value="">Tüm mevkiler</option><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select></div>
-<div class="field"><label>🌍 Ülke</label><select id="scoutCountry"><option value="">Tüm ülkeler</option><option>Türkiye</option><option>İngiltere</option><option>İspanya</option><option>Almanya</option><option>İtalya</option><option>Fransa</option><option>Portekiz</option><option>Hollanda</option><option>Belçika</option><option>Brezilya</option><option>Arjantin</option><option>Uruguay</option><option>Kolombiya</option><option>Hırvatistan</option><option>Sırbistan</option><option>Polonya</option><option>Norveç</option><option>İsveç</option><option>Danimarka</option><option>Japonya</option><option>Güney Kore</option><option>ABD</option><option>Fas</option><option>Senegal</option><option>Fildişi Sahili</option><option>Nijerya</option><option>Kamerun</option><option>Gana</option><option>Diğer</option></select></div>
-<div class="field"><label>🏆 Lig</label><select id="scoutLeague"><option value="">Tüm ligler</option><option>Premier League</option><option>Championship</option><option>La Liga</option><option>La Liga 2</option><option>Bundesliga</option><option>2. Bundesliga</option><option>Serie A</option><option>Serie B</option><option>Ligue 1</option><option>Ligue 2</option><option>Süper Lig</option><option>1. Lig</option><option>Primeira Liga</option><option>Eredivisie</option><option>Pro League</option><option>Scottish Premiership</option><option>MLS</option><option>Brasileirão</option><option>Arjantin Primera División</option><option>Diğer</option></select></div>
-<div class="field"><label>💪 Oyuncu gücü</label><select id="scoutPowerRange"><option value="">Tüm güçler</option><option value="50-59">50-59</option><option value="60-64">60-64</option><option value="65-69">65-69</option><option value="70-74">70-74</option><option value="75-79">75-79</option><option value="80-84">80-84</option><option value="85-99">85-99</option><option value="100+">100+</option></select></div>
-<div class="field full"><label>🎂 Oyuncu yaşı</label><select id="scoutAgeRange"><option value="">Tüm yaşlar</option><option value="-20">-20</option><option value="20-24">20-24</option><option value="25-29">25-29</option><option value="30-34">30-34</option><option value="35+">35+</option></select></div>
-</div>
-<div class="scout-actions"><button id="scoutSearchBtn">🔎 OYUNCU ARA</button><button class="secondary" id="scoutClearBtn">FİLTRELERİ TEMİZLE</button></div>
-<div id="scoutFilterSummary"></div><div id="scoutResults"><p class="notice">Aramak için filtrelerini seç.</p></div>
-<p class="notice">Bilgi: Kaşif, yönetici tarafından ortak veritabanına eklenen oyuncuları gösterir. Otomatik canlı OSM veri bağlantısı değildir.</p>
-</div></section>
+  <div id="appArea" class="hidden">
+    <nav>
+      <button class="active" data-page="counter">Rakibe Karşı</button>
+      <button data-page="ready">Hazır Taktikler</button>
+      <button data-page="scout">OSM KAŞİF</button>
+      <button data-page="guide">Taktik Rehberi</button>
+      <button data-page="members">DRİPKİNG OYUNCULARI</button>
+      <button data-page="shared">Üye Taktikleri</button>
+      <button data-page="admin" id="adminTab" class="hidden">Yönetici</button>
+      <button data-page="personal" id="personalTab" class="hidden">HASAN’A ÖZEL TAKTİK MERKEZİ</button>
+    </nav>
 
-<section class="page" id="page-guide"><div class="panel"><h2>📘 Taktik Rehberi</h2><div class="card"><b>Kanatları kullan</b><p class="small">Kanat oyuncuların ve beklerin güçlüyse tercih et.</p></div><div class="card"><b>Paslı oyun</b><p class="small">Orta sahan güçlü olduğunda değerlendir.</p></div><div class="card"><b>Kontra atak</b><p class="small">Rakip daha güçlüyse savunma güvenliğini düşün.</p></div><div class="card"><b>Kaleyi görünce vur</b><p class="small">Hücum gücün yüksekse tercih edilebilir.</p></div><div class="card"><b>Hakem</b><p class="small">Sert hakemlerde müdahale seviyesini dikkatli seç.</p></div></div></section>
-<section class="page" id="page-members"><div class="panel"><h2>🛡️ DRİPKİNG Oyuncuları</h2><div class="statgrid"><div class="stat"><b>19</b>Ekip üyesi</div><div class="stat"><b>2011</b>OSM yolculuğu</div></div><div id="teamList"></div></div></section>
-<section class="page" id="page-shared"><div class="panel"><h2>🤝 Üye Taktik Paylaşımı</h2><label>Taktik başlığı</label><input id="tacticTitle" placeholder="Örn. 4-3-3 A deplasman taktiği"><div class="row"><div><label>Diziliş</label><select id="tacticFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option></select></div><div><label>Oyun planı</label><select id="tacticPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div></div><label>Baskı / Stil / Tempo</label><div class="row"><input id="tacticPress" type="number" placeholder="Baskı 0-100"><input id="tacticStyle" type="number" placeholder="Stil 0-100"></div><label>Tempo</label><input id="tacticTempo" type="number" placeholder="Tempo 0-100"><label>Ek açıklama</label><textarea id="tacticNotes" placeholder="Markaj, ofsayt ve oyuncu talimatları..."></textarea><button id="publishBtn">TAKTİĞİ PAYLAŞ</button><div id="publishMessage" class="notice"></div></div><div class="panel"><h2>Paylaşılan Taktikler</h2><div id="sharedList">Yükleniyor...</div></div></section>
-<section class="page" id="page-missions"><div class="panel"><h2>🎯 Günlük DRİPKİNG Görevleri</h2><div class="card">⚽ Bugün bir taktik incele <span class="tag">+10 XP</span></div><div class="card">🧭 Kaşif bölümünde oyuncu ara <span class="tag">+10 XP</span></div><div class="card">🤝 Toplulukla bir taktik paylaş <span class="tag">+25 XP</span></div><p class="notice">Görevler şu an görsel bilgilendirme amaçlıdır; puanlar otomatik kaydedilmez.</p></div></section>
-<section class="page" id="page-admin"><div class="panel"><h2>⚙️ Yönetici Paneli</h2><p>Yönetici: <b>akkurthasan2779@gmail.com</b></p><button id="openUsersBtn">KAYITLI ÜYELERİ GÖR</button></div><div class="panel" id="scoutAdminPanel"><h2>Kaşif Oyuncu Ekle</h2><label>Oyuncu adı</label><input id="newPlayerName"><div class="row"><div><label>Mevki</label><select id="newPlayerPosition"><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select></div><div><label>Derece</label><input id="newPlayerPower" type="number" placeholder="90"></div></div><div class="row"><div><label>Yaş</label><input id="newPlayerAge" type="number" placeholder="22"></div><div><label>Ülke</label><input id="newPlayerCountry" placeholder="Türkiye"></div></div><label>Lig</label><input id="newPlayerLeague" placeholder="Premier League"><label>Kulüp</label><input id="newPlayerClub" placeholder="Kulüp"><button id="addPlayerBtn">OYUNCUYU EKLE</button><div id="playerAdminMessage" class="notice"></div></div></section>
-</div></main><footer>OSM DRİPKİNG TACTICS • Yönetim ve paylaşım merkezi</footer>
+    <section class="page active" id="page-counter">
+      <div class="panel">
+        <h2>Rakibe Karşı Taktik</h2>
+        <label>Rakibin dizilişi</label>
+        <select id="opponent">
+          <option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option>
+          <option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option>
+          <option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option>
+        </select>
+        <div class="row">
+          <div><label>Maç nerede?</label><select id="venue"><option>İç saha</option><option>Deplasman</option></select></div>
+          <div><label>Hakem</label><select id="referee"><option>Yeşil</option><option>Mavi</option><option>Sarı</option><option>Kırmızı</option></select></div>
+        </div>
+        <label>Takım gücü</label><select id="strength"><option value="strong">Ben daha güçlüyüm</option><option value="equal">Takımlar denk</option><option value="weak">Rakip daha güçlü</option></select>
+        <button id="counterBtn">KARŞI TAKTİĞİ GÖSTER</button>
+        <div id="counterResult" class="card hidden"></div>
+        <div class="notice">Not: OSM maç sonucu garanti edilemez. Öneri; rakip dizilişi, saha ve takım gücüne göre genel bir taktiktir.</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ready">
+      <div class="panel"><h2>Hazır Taktikler</h2><div id="readyList"></div></div>
+    </section>
+
+    <section class="page" id="page-scout">
+      <div class="panel">
+        <h2>OSM KAŞİF – Oyuncu Değerlendirme</h2>
+        <label>Oyuncu adı</label><input id="playerName" placeholder="Oyuncu adı">
+        <div class="row">
+          <div><label>Oyuncu mevkisi</label><select id="playerPos"><option>Forvet</option><option>Orta saha</option><option>Defans</option><option>Kaleci</option></select></div>
+          <div><label>Genel gücü</label><input id="playerPower" type="number" min="1" max="150" placeholder="Örn. 95"></div>
+        </div>
+        <label>Yaş</label><input id="playerAge" type="number" min="15" max="50" placeholder="Örn. 22">
+        <button id="scoutBtn">OYUNCUYU DEĞERLENDİR</button>
+        <div id="scoutResult" class="notice"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-guide">
+      <div class="panel"><h2>Taktik Rehberi</h2>
+        <div class="card"><b>Kanatları kullan</b><p class="small">Kanat oyuncuların ve beklerin güçlü olduğunda değerlendir.</p></div>
+        <div class="card"><b>Paslı oyun</b><p class="small">Orta sahan güçlü ve rakip baskısı yönetilebilir olduğunda tercih edilebilir.</p></div>
+        <div class="card"><b>Kontra atak</b><p class="small">Rakip senden güçlüyse ve savunma güvenliği önemliyse düşünülebilir.</p></div>
+        <div class="card"><b>Kaleyi görünce vur</b><p class="small">Forvetlerin ve hücum gücün yüksek olduğunda tercih edilebilir.</p></div>
+        <div class="card"><b>Hakem</b><p class="small">Sert hakemlerde agresif müdahaleler kart riskini artırır. Hakem rengine göre müdahale sertliğini dikkatli seç.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-members">
+      <div class="panel"><h2>DRİPKİNG Oyuncuları</h2><p class="notice">Ekip kadrosunu buradan takip edebilirsin.</p><div id="teamList"></div></div>
+    </section>
+
+    <section class="page" id="page-shared">
+      <div class="panel">
+        <h2>Üyeler Arası Taktik Paylaşımı</h2>
+        <label>Taktik başlığı</label><input id="tacticTitle" placeholder="Örn. 4-3-3 A deplasman taktiği">
+        <div class="row">
+          <div><label>Diziliş</label><select id="tacticFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option></select></div>
+          <div><label>Oyun planı</label><select id="tacticPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
+        </div>
+        <label>Baskı / Stil / Tempo</label><div class="row">
+          <input id="tacticPress" type="number" min="0" max="100" placeholder="Baskı (0-100)">
+          <input id="tacticStyle" type="number" min="0" max="100" placeholder="Stil (0-100)">
+        </div>
+        <label>Tempo (0-100)</label><input id="tacticTempo" type="number" min="0" max="100" placeholder="Tempo">
+        <label>Ek açıklama</label><textarea id="tacticNotes" placeholder="Markaj, ofsayt, müdahale ve mevki talimatlarını yaz..."></textarea>
+        <button id="publishBtn">TAKTİĞİ PAYLAŞ</button><div id="publishMessage" class="notice"></div>
+      </div>
+      <div class="panel"><h2>Paylaşılan Taktikler</h2><div id="sharedList">Taktikler yükleniyor...</div></div>
+    </section>
+
+    <section class="page" id="page-personal">
+      <div class="panel">
+        <h2>HASAN’A ÖZEL TAKTİK MERKEZİ</h2>
+        <p class="notice">Bu alan yalnızca doğrulanmış yönetici hesabına açıktır. Kişisel maç raporlarını ve taktik analizlerini burada saklayabilirsin.</p>
+        <label>Rakip takım / menajer</label><input id="personalOpponent" maxlength="100" placeholder="Rakip takım veya menajer">
+        <div class="row">
+          <div><label>Rakip dizilişi</label><select id="personalFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>Diğer / bilinmiyor</option></select></div>
+          <div><label>Maç yeri</label><select id="personalVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Maç sonucu</label><input id="personalResult" maxlength="30" placeholder="Örn. 2-1 galibiyet"></div>
+          <div><label>Rakibin oyun planı</label><select id="personalPlan"><option>Bilinmiyor</option><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
+        </div>
+        <label>Uygulanan taktik / kendi dizilişin</label><input id="personalOwnFormation" maxlength="80" placeholder="Örn. 4-3-3 A • Kanatları kullan">
+        <div class="row">
+          <div><label>Baskı (0-100)</label><input id="personalPress" type="number" min="0" max="100" placeholder="70"></div>
+          <div><label>Stil (0-100)</label><input id="personalStyle" type="number" min="0" max="100" placeholder="65"></div>
+          <div><label>Tempo (0-100)</label><input id="personalTempo" type="number" min="0" max="100" placeholder="75"></div>
+        </div>
+        <label>Maç raporu ve analiz notları</label><textarea id="personalNotes" maxlength="5000" rows="5" placeholder="Rakibin önceki maçları, diziliş değişimleri, güçlü/zayıf yönleri, maç içi gözlemler..."></textarea>
+        <button id="savePersonalBtn">ANALİZİ KİŞİSEL ARŞİVİME KAYDET</button>
+        <div id="personalMessage" class="notice" aria-live="polite"></div>
+      </div>
+      <div class="panel"><h2>KİŞİSEL TAKTİK VE MAÇ ARŞİVİ</h2><div id="personalList">Kişisel kayıtlar yükleniyor...</div></div>
+    </section>
+
+    <section class="page" id="page-admin">
+      <div class="panel">
+        <h2>Yönetici Paneli</h2>
+        <p>Yönetici hesabı: <b>akkurthasan2779@gmail.com</b></p>
+        <p class="notice">Kayıtlı üyeleri görüntülemek için Firebase kullanıcı listesi açılır. Güvenlik nedeniyle tüm üyeleri tarayıcıdaki herkese açık uygulama kodundan çekmiyoruz.</p>
+        <button id="openUsersBtn">KAYITLI ÜYELERİ GÖR</button>
+        <div class="notice">Bu düğme Firebase Authentication kullanıcı ekranını açar. Üyeleri buradan görebilir ve hesap durumlarını yönetebilirsin.</div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>OSM DRİPKİNG TACTICS • Yönetim ve paylaşım merkezi</footer>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp,arrayUnion,arrayRemove,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyCD5VwxhPLIFxMbBA5mMxametN_nsTtwpQ",authDomain:"osm-taktik.firebaseapp.com",projectId:"osm-taktik",storageBucket:"osm-taktik.firebasestorage.app",messagingSenderId:"479509382702",appId:"1:479509382702:web:7e79cf8f8cf557e3d581bf"};
-const ADMIN_EMAIL="akkurthasan2779@gmail.com",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let currentUser=null,stopTactics=null,stopPlayers=null,scoutPlayers=[];
-$("registerBtn").onclick=async()=>{let e=$("email").value.trim(),p=$("password").value;if(!e||p.length<6){$("authMessage").textContent="Geçerli e-posta ve en az 6 karakterli şifre gir.";return}try{await createUserWithEmailAndPassword(auth,e,p)}catch(x){$("authMessage").textContent="Kayıt hatası: "+x.message}};
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(x){$("authMessage").textContent="Giriş hatası: "+x.message}};
-$("logoutBtn").onclick=()=>signOut(auth);
-document.querySelectorAll("nav [data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("page-"+b.dataset.page).classList.add("active")});
-onAuthStateChanged(auth,u=>{currentUser=u;$("loggedOut").classList.toggle("hidden",!!u);$("loggedIn").classList.toggle("hidden",!u);$("appArea").classList.toggle("hidden",!u);if(!u){if(stopTactics)stopTactics();if(stopPlayers)stopPlayers();return}$("currentName").textContent=u.email;let admin=(u.email||"").toLowerCase()===ADMIN_EMAIL;$("adminLabel").classList.toggle("hidden",!admin);$("adminTab").classList.toggle("hidden",!admin);$("scoutAdminPanel").classList.toggle("hidden",!admin);startPlayerListener();if(stopTactics)stopTactics();stopTactics=onSnapshot(query(collection(db,"tactics"),orderBy("createdAt","desc")),s=>{let box=$("sharedList");box.innerHTML="";if(s.empty){box.textContent="Henüz taktik paylaşılmadı.";return}s.forEach(d=>{let t=d.data(),c=document.createElement("div");c.className="card";let title=document.createElement("b");title.textContent=t.title||"Başlıksız";let meta=document.createElement("div");meta.className="small";meta.textContent=[t.formation,t.plan,t.authorName].filter(Boolean).join(" • ");let body=document.createElement("div");body.className="tactictext";body.textContent=`Baskı: ${t.press} | Stil: ${t.style} | Tempo: ${t.tempo}\n${t.notes||""}`;c.append(title,meta,body);let likes=t.likes||[],dislikes=t.dislikes||[],row=document.createElement("div");row.className="vote-row";let l=document.createElement("button"),n=document.createElement("button");l.className="vote-btn";n.className="vote-btn";l.textContent=`👍 Beğen ${likes.length}`;n.textContent=`👎 Beğenme ${dislikes.length}`;l.onclick=()=>vote(d.id,"like",u.uid);n.onclick=()=>vote(d.id,"dislike",u.uid);row.append(l,n);c.append(row);if(t.authorUid===u.uid){let del=document.createElement("button");del.className="danger";del.textContent="TAKTİĞİMİ SİL";del.onclick=async()=>{if(confirm("Taktiği silmek istiyor musun?"))await deleteDoc(doc(db,"tactics",d.id))};c.append(del)}box.append(c)})},e=>$("sharedList").textContent="Yüklenemedi: "+e.message)});
-async function vote(id,type,uid){try{let ref=doc(db,"tactics",id);await updateDoc(ref,{likes:arrayRemove(uid),dislikes:arrayRemove(uid)});await updateDoc(ref,{[type==="like"?"likes":"dislikes"]:arrayUnion(uid)})}catch(e){alert("Oy kaydedilemedi: "+e.message)}}
-$("publishBtn").onclick=async()=>{let title=$("tacticTitle").value.trim(),press=+$("tacticPress").value,style=+$("tacticStyle").value,tempo=+$("tacticTempo").value;if(!title||[press,style,tempo].some(n=>!Number.isFinite(n)||n<0||n>100)){$("publishMessage").textContent="Başlık ve 0-100 arası baskı/stil/tempo gir.";return}try{await addDoc(collection(db,"tactics"),{title,formation:$("tacticFormation").value,plan:$("tacticPlan").value,press,style,tempo,notes:$("tacticNotes").value,authorUid:currentUser.uid,authorName:currentUser.email,createdAt:serverTimestamp()});$("publishMessage").textContent="Taktiğin paylaşıldı."}catch(e){$("publishMessage").textContent=e.message}};
-$("counterBtn").onclick=()=>{let o=$("opponent").value,v=$("venue").value,s=$("strength").value,r=$("referee").value,f="4-3-3 A",p="Kanatları kullan",b=70,st=65,t=75;if(o.startsWith("4-3-3")){f="5-2-3 A";p="Kontra atak";b=40;st=31;t=70}else if(s==="weak"){f="4-5-1";p="Kontra atak";b=38;st=32;t=68}else if(o.startsWith("5-")){b=68;st=65;t=74}else if(["4-5-1","4-2-3-1","3-5-2"].includes(o)){b=70;st=66;t=75}else if(o.startsWith("4-4")){b=70;st=64;t=74}if(v==="Deplasman"&&s==="equal"){b-=5;t-=3}if(s==="strong")b=Math.min(78,b+3);let müd=r==="Kırmızı"?"Dikkatli":r==="Sarı"?"Normal":"Agresif değerlendirilebilir";if(r==="Kırmızı")b=Math.min(b,60);$("counterResult").classList.remove("hidden");$("counterResult").textContent=`DİZİLİŞ: ${f}\nOyun planı: ${p}\nBaskı: ${b} | Stil: ${st} | Tempo: ${t}\nMarkaj: Alan markajı | Ofsayt: Kapalı\nForvet: Hücum\nOrta saha: Pozisyonunu koru\nDefans: Geride kal\nMüdahale: ${müd}`};
-const bases=[["4-3-3 A","Kanatları kullan",70,65,75],["4-3-3 B","Kanatları kullan",68,63,73],["4-4-2 A","Kanatları kullan",66,62,70],["4-4-2 B","Paslı oyun",65,55,70],["4-5-1","Kontra atak",38,32,68],["4-2-3-1","Paslı oyun",60,45,65],["5-3-2","Kontra atak",42,35,68],["5-2-3 A","Kontra atak",40,31,70],["5-2-3 B","Kontra atak",38,33,67],["3-5-2","Paslı oyun",64,50,69]],situations=[["Genel",0,0,0],["İç saha",3,2,2],["Deplasman",-4,-2,-3],["Rakip güçlü",-6,-3,-2],["Rakip zayıf",5,3,4]],clamp=n=>Math.max(0,Math.min(100,n));
-bases.forEach(x=>{let btn=document.createElement("button");btn.className="formation-tile";btn.textContent=x[0];btn.onclick=()=>{$("formationMenu").classList.add("hidden");$("formationDetail").classList.remove("hidden");$("selectedFormationTitle").textContent=x[0]+" TAKTİKLERİ";$("readyList").innerHTML="";situations.forEach(s=>{let c=document.createElement("div");c.className="card";c.textContent=`${s[0]} • ${x[1]}\nBaskı / Stil / Tempo: ${clamp(x[2]+s[1])} / ${clamp(x[3]+s[2])} / ${clamp(x[4]+s[3])}`;$("readyList").append(c)})};$("formationMenu").append(btn)});
-$("backToFormations").onclick=()=>{$("formationDetail").classList.add("hidden");$("formationMenu").classList.remove("hidden")};
-function startPlayerListener(){if(stopPlayers)stopPlayers();stopPlayers=onSnapshot(collection(db,"scoutPlayers"),s=>{scoutPlayers=s.docs.map(d=>({id:d.id,...d.data()}));renderScout()},e=>$("scoutResults").textContent="Kaşif veritabanına erişilemedi: "+e.message)}
-function val(x){return String(x??"").toLocaleLowerCase("tr-TR").trim()}
-function selectedRange(value){if(!value)return null;if(value==="100+")return[100,999];if(value==="35+")return[35,999];if(value==="-20")return[0,19];return value.split("-").map(Number)}
-function renderScout(){
- let pos=$("scoutPosition").value,country=$("scoutCountry").value,league=$("scoutLeague").value,power=selectedRange($("scoutPowerRange").value),age=selectedRange($("scoutAgeRange").value);
- let found=scoutPlayers.filter(x=>{let rating=Number(x.rating??x.power??0),years=Number(x.age??0);return(!pos||val(x.position)===val(pos))&&(!country||val(x.country)===val(country))&&(!league||val(x.league)===val(league))&&(!power||(rating>=power[0]&&rating<=power[1]))&&(!age||(years>=age[0]&&years<=age[1]))});
- let box=$("scoutResults");box.innerHTML="";let count=document.createElement("p");count.className="notice";count.textContent=found.length+" oyuncu bulundu.";box.append(count);
- found.forEach(x=>{let c=document.createElement("div");c.className="card scout-result";let n=document.createElement("b");n.textContent=x.name||"İsimsiz oyuncu";let d=document.createElement("div");d.className="small";d.textContent=[x.position,(x.rating??x.power??"-")+" güç",(x.age??"-")+" yaş",x.country,x.league,x.club].filter(Boolean).join(" • ");c.append(n,d);box.append(c)});
- if(!found.length){let p=document.createElement("p");p.className="notice";p.textContent=scoutPlayers.length?"Bu filtrelere uygun oyuncu bulunamadı. Filtreleri değiştirip tekrar dene.":"Henüz Kaşif veritabanına oyuncu eklenmemiş.";box.append(p)}
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* Firebase ayarlarında apiKey alanına kendi mevcut index.html dosyandaki API anahtarını yapıştır. */
+const firebaseConfig = {
+  apiKey: "AIzaSyCD5VwxhPLIFxMbBA5mMxametN_nsTtwpQ",
+  authDomain: "osm-taktik.firebaseapp.com",
+  projectId: "osm-taktik",
+  storageBucket: "osm-taktik.firebasestorage.app",
+  messagingSenderId: "479509382702",
+  appId: "1:479509382702:web:7e79cf8f8cf557e3d581bf"
+};
+
+const ADMIN_EMAIL = "akkurthasan2779@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let stopTactics = null;
+let stopPersonal = null;
+
+$("registerBtn").onclick = async () => {
+  const email=$("email").value.trim(), password=$("password").value;
+  if(!email || !password){$("authMessage").textContent="E-posta ve şifreni doldur.";return;}
+  if(password.length<6){$("authMessage").textContent="Şifre en az 6 karakter olmalı.";return;}
+  try { await createUserWithEmailAndPassword(auth,email,password); $("authMessage").textContent="Üyelik oluşturuldu. Hoş geldin!"; }
+  catch(e){$("authMessage").textContent="Kayıt hatası: "+e.message;}
+};
+$("loginBtn").onclick = async () => {
+  const email=$("email").value.trim(), password=$("password").value;
+  if(!email || !password){$("authMessage").textContent="E-posta ve şifreni gir.";return;}
+  try { await signInWithEmailAndPassword(auth,email,password); }
+  catch(e){$("authMessage").textContent="Giriş hatası: "+e.message;}
+};
+$("logoutBtn").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+  currentUser=user;
+  $("loggedOut").classList.toggle("hidden",!!user);
+  $("loggedIn").classList.toggle("hidden",!user);
+  $("appArea").classList.toggle("hidden",!user);
+  if(user){
+    $("currentName").textContent=user.email;
+    const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
+    const isVerifiedAdmin=isAdmin && user.emailVerified===true;
+    $("adminLabel").classList.toggle("hidden",!isAdmin);
+    $("adminTab").classList.toggle("hidden",!isAdmin);
+    $("personalTab").classList.toggle("hidden",!isVerifiedAdmin);
+    if(stopPersonal){stopPersonal();stopPersonal=null;}
+    if(isVerifiedAdmin) startPersonalListener(user);
+    if(stopTactics) stopTactics();
+    const q=query(collection(db,"tactics"),orderBy("createdAt","desc"));
+    stopTactics=onSnapshot(q,snap=>{
+      const list=$("sharedList");
+      if(snap.empty){list.innerHTML='<p class="notice">Henüz taktik paylaşılmadı.</p>';return;}
+      list.innerHTML="";
+      snap.forEach(d=>{
+        const t=d.data(), own=t.authorUid===user.uid;
+        const card=document.createElement("div");card.className="card";
+        const title=document.createElement("b");title.textContent=t.title||"Başlıksız taktik";
+        const meta=document.createElement("div");meta.className="small";meta.textContent=(t.formation||"")+" • "+(t.plan||"")+" • "+(t.authorName||"Üye");
+        const body=document.createElement("div");body.className="tactictext";
+        body.textContent=`Baskı: ${t.press??"-"} | Stil: ${t.style??"-"} | Tempo: ${t.tempo??"-"}\n${t.notes||""}`;
+        card.append(title,meta,body);
+        if(own){
+          const del=document.createElement("button");del.className="danger";del.textContent="TAKTİĞİMİ SİL";
+          del.onclick=async()=>{if(confirm("Bu taktiği silmek istiyor musun?")){try{await deleteDoc(doc(db,"tactics",d.id));}catch(e){alert("Silinemedi: "+e.message);}}};
+          card.append(del);
+        }
+        list.append(card);
+      });
+    },err=>{$("sharedList").textContent="Taktikler yüklenemedi: "+err.message;});
+  } else {
+    if(stopTactics){stopTactics();stopTactics=null;}
+    if(stopPersonal){stopPersonal();stopPersonal=null;}
+    $("personalTab").classList.add("hidden");
+  }
+});
+
+function startPersonalListener(user){
+  const personalRef=collection(db,"users",user.uid,"personalTactics");
+  const personalQuery=query(personalRef,orderBy("createdAt","desc"));
+  stopPersonal=onSnapshot(personalQuery,snap=>{
+    const list=$("personalList"); list.innerHTML="";
+    if(snap.empty){list.textContent="Henüz kişisel kayıt yok. İlk maç analizini yukarıdan ekleyebilirsin.";return;}
+    snap.forEach(record=>{
+      const d=record.data(), card=document.createElement("div"); card.className="card";
+      const title=document.createElement("b"); title.textContent=(d.opponent||"Rakip belirtilmedi")+" • "+(d.result||"Sonuç girilmedi");
+      const meta=document.createElement("div"); meta.className="small";
+      meta.textContent=[d.opponentFormation,d.venue,d.ownFormation,d.opponentPlan].filter(Boolean).join(" • ");
+      const settings=document.createElement("div"); settings.className="tactictext";
+      settings.textContent=`Baskı: ${d.press??"-"} | Stil: ${d.style??"-"} | Tempo: ${d.tempo??"-"}`;
+      const notes=document.createElement("p"); notes.className="tactictext"; notes.textContent=d.notes||"Not eklenmedi.";
+      const del=document.createElement("button"); del.className="danger"; del.textContent="KİŞİSEL KAYDI SİL";
+      del.onclick=async()=>{if(confirm("Bu kişisel analizi silmek istiyor musun?")){try{await deleteDoc(doc(db,"users",user.uid,"personalTactics",record.id));}catch(e){alert("Kayıt silinemedi: "+e.message);}}};
+      card.append(title,meta,settings,notes,del); list.append(card);
+    });
+  },err=>{$("personalList").textContent="Kişisel arşiv açılamadı: "+err.message;});
 }
-$("scoutSearchBtn").onclick=()=>{let labels=[];let values=[["Mevki","scoutPosition"],["Ülke","scoutCountry"],["Lig","scoutLeague"],["Güç","scoutPowerRange"],["Yaş","scoutAgeRange"]];values.forEach(([label,id])=>{let el=$(id);if(el.value)labels.push(label+": "+el.options[el.selectedIndex].text)});$("scoutFilterSummary").style.display="block";$("scoutFilterSummary").textContent=labels.length?"🔎 Seçilen filtreler\n"+labels.join("  •  "):"Tüm oyuncular listeleniyor.";renderScout()};
-$("scoutClearBtn").onclick=()=>{["scoutPosition","scoutCountry","scoutLeague","scoutPowerRange","scoutAgeRange"].forEach(id=>$(id).value="");$("scoutFilterSummary").style.display="none";renderScout()};
-$("addPlayerBtn").onclick=async()=>{if(!currentUser||(currentUser.email||"").toLowerCase()!==ADMIN_EMAIL)return alert("Yalnızca yönetici ekleyebilir.");let name=$("newPlayerName").value.trim(),rating=Number($("newPlayerPower").value),age=Number($("newPlayerAge").value),country=$("newPlayerCountry").value.trim(),league=$("newPlayerLeague").value.trim(),club=$("newPlayerClub").value.trim();if(!name||!rating||!age){$("playerAdminMessage").textContent="Ad, derece ve yaş gerekli.";return}try{await addDoc(collection(db,"scoutPlayers"),{name,position:$("newPlayerPosition").value,rating,age,country,league,club,createdAt:serverTimestamp(),createdBy:currentUser.uid});$("playerAdminMessage").textContent="Oyuncu Kaşif veritabanına eklendi.";["newPlayerName","newPlayerPower","newPlayerAge","newPlayerCountry","newPlayerLeague","newPlayerClub"].forEach(id=>$(id).value="")}catch(e){$("playerAdminMessage").textContent="Kayıt başarısız: "+e.message}};
-["Hasan Akkurt 27","ozgurrtekinnn","Ozi16","VeyselAcar1907","ҜIMSΞ GФЯMΞDΞИ","Taçsızkral1995","Senol3407","Runner11","CAKIROGLU 27","Brf532","Can0778","R4MOO","SKPrometheusQQ","Muhammedaltn01","Uğur Akbulutt","Ferhat6327","ERDOĞAN FK55","RİCARDO BATU","Emre Ertuğrul 42"].forEach(n=>{let d=document.createElement("div");d.className="card";d.textContent="⚽ "+n;$("teamList").append(d)});
+
+$("savePersonalBtn").onclick=async()=>{
+  const user=currentUser;
+  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){$("personalMessage").textContent="Bu alan yalnızca doğrulanmış yönetici hesabına açıktır.";return;}
+  const opponent=$("personalOpponent").value.trim();
+  const press=$("personalPress").value===""?null:Number($("personalPress").value);
+  const style=$("personalStyle").value===""?null:Number($("personalStyle").value);
+  const tempo=$("personalTempo").value===""?null:Number($("personalTempo").value);
+  if(!opponent){$("personalMessage").textContent="Rakip takım veya menajer adını yaz.";return;}
+  if([press,style,tempo].some(n=>n!==null&&(!Number.isFinite(n)||n<0||n>100))){$("personalMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
+  try{
+    await addDoc(collection(db,"users",user.uid,"personalTactics"),{
+      opponent,opponentFormation:$("personalFormation").value,venue:$("personalVenue").value,
+      result:$("personalResult").value.trim(),opponentPlan:$("personalPlan").value,
+      ownFormation:$("personalOwnFormation").value.trim(),press,style,tempo,
+      notes:$("personalNotes").value.trim(),createdAt:serverTimestamp()
+    });
+    $("personalMessage").textContent="Analiz kişisel arşivine kaydedildi.";
+    ["personalOpponent","personalResult","personalOwnFormation","personalPress","personalStyle","personalTempo","personalNotes"].forEach(id=>$(id).value="");
+  }catch(e){$("personalMessage").textContent="Kayıt başarısız: "+e.message;}
+};
+
+document.querySelectorAll("nav button[data-page]").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");$("page-"+btn.dataset.page).classList.add("active");
+  };
+});
+
+$("publishBtn").onclick=async()=>{
+  if(!currentUser){$("publishMessage").textContent="Önce giriş yap.";return;}
+  const title=$("tacticTitle").value.trim();
+  const press=Number($("tacticPress").value), style=Number($("tacticStyle").value), tempo=Number($("tacticTempo").value);
+  if(!title){$("publishMessage").textContent="Taktik başlığını yaz.";return;}
+  if([press,style,tempo].some(n=>!Number.isFinite(n)||n<0||n>100)){$("publishMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
+  try{
+    await addDoc(collection(db,"tactics"),{
+      title,formation:$("tacticFormation").value,plan:$("tacticPlan").value,
+      press,style,tempo,notes:$("tacticNotes").value.trim(),
+      authorUid:currentUser.uid,authorName:currentUser.email,createdAt:serverTimestamp()
+    });
+    $("publishMessage").textContent="Taktiğin tüm üyelerle paylaşıldı.";
+    ["tacticTitle","tacticPress","tacticStyle","tacticTempo","tacticNotes"].forEach(id=>$(id).value="");
+  }catch(e){$("publishMessage").textContent="Paylaşım hatası: "+e.message;}
+};
+
+$("counterBtn").onclick=()=>{
+  const opp=$("opponent").value, venue=$("venue").value, strength=$("strength").value, ref=$("referee").value;
+  let formation="4-3-3 A", plan="Kanatları kullan", press=70, style=65, tempo=75, marking="Alan markajı", offside="Kapalı";
+  if(strength==="weak" || ["5-3-2","5-2-3 A","5-2-3 B"].includes(opp)){formation="4-5-1";plan="Kontra atak";press=35;style=30;tempo=65;marking="Alan markajı";}
+  if(["4-5-1","4-2-3-1"].includes(opp)){formation="4-3-3 A";plan="Kanatları kullan";press=72;style=68;tempo=76;}
+  if(venue==="Deplasman" && strength==="equal"){press-=5;tempo-=3;}
+  if(ref==="Kırmızı"){press=Math.min(press,60);}
+  if(ref==="Sarı"){press=Math.min(press,65);}
+  $("counterResult").classList.remove("hidden");
+  $("counterResult").textContent=`Önerilen diziliş: ${formation}\nOyun planı: ${plan}\nBaskı: ${press} | Stil: ${style} | Tempo: ${tempo}\nMarkaj: ${marking} | Ofsayt: ${offside}\nForvet: Hücum | Orta saha: Pozisyonunu koru | Defans: Geride kal\nMüdahale: ${ref==="Kırmızı"?"Dikkatli":ref==="Sarı"?"Normal":"Agresif değerlendirilebilir"}`;
+};
+
+const ready=[
+["4-3-3 A • Kanat","4-3-3 A","Kanatları kullan","70 / 65 / 75","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+["4-5-1 • Kontra","4-5-1","Kontra atak","35 / 30 / 65","Forvet yalnız hücum • Orta saha destek • Defans geride"],
+["4-4-2 B • Pas","4-4-2 B","Paslı oyun","65 / 55 / 70","Forvet hücum • Orta saha destek • Defans geride"],
+["4-2-3-1 • Kontrollü","4-2-3-1","Paslı oyun","60 / 45 / 65","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"]
+];
+ready.forEach(x=>{
+  const c=document.createElement("div");c.className="card";
+  const b=document.createElement("b");b.textContent=x[0];
+  const p=document.createElement("div");p.className="tactictext";p.textContent=`Diziliş: ${x[1]}\nPlan: ${x[2]}\nBaskı / Stil / Tempo: ${x[3]}\n${x[4]}`;
+  c.append(b,p);$("readyList").append(c);
+});
+
+$("scoutBtn").onclick=()=>{
+  const name=$("playerName").value.trim(), pos=$("playerPos").value, power=Number($("playerPower").value), age=Number($("playerAge").value);
+  if(!name||!power||!age){$("scoutResult").textContent="Oyuncu adı, güç ve yaş bilgilerini doldur.";return;}
+  let verdict=power>=95?"Çok güçlü aday":power>=85?"İyi seviyede":power>=75?"Geliştirilebilir":"Düşük güç seviyesi";
+  if(age<=23)verdict+=" • Genç oyuncu avantajı";
+  $("scoutResult").textContent=`${name} (${pos}) — ${power} güç, ${age} yaş. Değerlendirme: ${verdict}.`;
+};
+
+const players=["Hasan Akkurt 27","ozgurrtekinnn","Ozi16","VeyselAcar1907","ҜIMSΞ GФЯMΞDΞИ","Taçsızkral1995","Senol3407","Runner11","CAKIROGLU 27","Brf532","Can0778","R4MOO","SKPrometheusQQ","Muhammedaltn01","Uğur Akbulutt","Ferhat6327","ERDOĞAN FK55","RİCARDO BATU","Emre Ertuğrul 42"];
+players.forEach(name=>{const d=document.createElement("div");d.className="card";d.textContent="⚽ "+name;$("teamList").append(d);});
+
 $("openUsersBtn").onclick=()=>window.open("https://console.firebase.google.com/project/osm-taktik/authentication/users","_blank");
-</script></body></html>
+</script>
+</body>
+</html>

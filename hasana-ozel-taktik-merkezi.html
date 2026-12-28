@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>HASAN'A ÖZEL TAKTİK MERKEZİ</title>
+<style>
+:root{--gold:#f6c453;--red:#e43b45;--text:#f7f4ed;--muted:#a9afbd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:15px system-ui,Arial;background:radial-gradient(ellipse at 50% -15%,#75491d 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#591922 0,transparent 35%),linear-gradient(145deg,#080a10,#101522 60%,#090a0f);background-attachment:fixed}
+header{text-align:center;padding:27px 12px;background:linear-gradient(110deg,#090b10,#28190c,#310e14,#090b10);border-bottom:1px solid #a77a31}
+.logo{font-size:clamp(22px,5vw,34px);font-weight:1000;color:var(--gold);text-shadow:0 0 18px #f6c45377}
+header p{color:#e5d4b0;font-size:12px;letter-spacing:2px;font-weight:800}
+main{max-width:900px;margin:auto;padding:14px}
+.panel{background:linear-gradient(145deg,#171e2bf5,#0e131df5);border:1px solid #66512f;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 36px #0009}
+h2{font-size:19px;color:var(--gold);margin:0 0 13px}
+label{display:block;color:#e1c98e;font-size:13px;margin:11px 0 6px;font-weight:750}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #4b5362;background:#0b111b;color:#fff;font-size:15px;outline:none}
+textarea{min-height:90px;resize:vertical}
+button{border:1px solid #ffe29a;background:linear-gradient(135deg,#ffe08a,#d69b2e);color:#17120a;font-weight:950;padding:12px 15px;border-radius:11px;cursor:pointer;margin:7px 4px 3px 0}
+button.secondary{background:linear-gradient(135deg,#303b4e,#1b2432);color:#fff;border:1px solid #596477}
+button.danger{background:#84252d;color:white;border-color:#c84a52}
+.hidden{display:none!important}.notice,.small{color:var(--muted);font-size:12px;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(145deg,#1b2534,#101722);border:1px solid #3f4b60;border-radius:14px;padding:14px;margin:10px 0}
+.card b{color:#ffe09a}.card p{white-space:pre-wrap;line-height:1.55}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.status{padding:10px;border-radius:10px;background:#111a28;margin-top:10px;white-space:pre-wrap}
+@media(max-width:520px){.row{grid-template-columns:1fr}.panel{padding:14px}main{padding:9px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⚽ OSM DRİPKİNG</div><p>HASAN'A ÖZEL TAKTİK MERKEZİ</p></header>
+<main>
+<section class="panel" id="authPanel">
+ <div id="loggedOut">
+  <h2>Yönetici Girişi</h2>
+  <label>E-posta</label><input id="email" type="email" autocomplete="username" placeholder="E-posta adresin">
+  <label>Şifre</label><input id="password" type="password" autocomplete="current-password" placeholder="Şifren">
+  <button id="loginBtn">GİRİŞ YAP</button>
+  <div class="notice" id="authMessage">Bu alan yalnızca yönetici hesabı içindir.</div>
+ </div>
+ <div id="loggedIn" class="hidden">
+  <div class="cardhead"><div><b>Özel taktik arşivin</b><div class="small" id="currentName"></div></div><button class="secondary" id="logoutBtn">ÇIKIŞ</button></div>
+ </div>
+</section>
+<div id="appArea" class="hidden">
+<section class="panel">
+ <h2>🧠 Yeni Maç Analizi Kaydet</h2>
+ <label>Rakip menajer</label><input id="opponent" placeholder="Rakibin menajer adı">
+ <div class="row">
+  <div><label>Rakip dizilişi</label><select id="formation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>Bilinmiyor</option></select></div>
+  <div><label>Maç sahası</label><select id="venue"><option>İç saha</option><option>Deplasman</option><option>Tarafsız saha</option></select></div>
+ </div>
+ <div class="row">
+  <div><label>Rakibin oyun planı</label><select id="plan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option><option>Bilinmiyor</option></select></div>
+  <div><label>Sonuç / gözlem</label><input id="result" placeholder="Örn. 2-1 mağlubiyet"></div>
+ </div>
+ <label>Rakibin taktik değerleri ve alışkanlıkları</label><textarea id="habits" placeholder="Baskı, stil, tempo, markaj, ofsayt, müdahale ve tekrar eden tercihleri..."></textarea>
+ <label>Hazırlanan karşı taktik</label><textarea id="recommendation" placeholder="Diziliş, oyun planı, baskı, stil, tempo ve oyuncu talimatları..."></textarea>
+ <label>Ek notlar</label><textarea id="notes" placeholder="Rakibin güçlü/zayıf yönleri, maç raporlarından çıkan sonuçlar..."></textarea>
+ <button id="saveBtn">TAKTİĞİ ÖZEL ARŞİVE KAYDET</button>
+ <div class="status notice" id="saveMessage"></div>
+</section>
+<section class="panel">
+ <h2>📚 Kişisel Taktik Arşivim</h2>
+ <p class="notice">Bu arşiv yalnızca yönetici hesabının erişimine açıktır.</p>
+ <div id="records"><p class="notice">Kayıtlar yükleniyor...</p></div>
+</section>
+</div>
+</main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCD5VwxhPLIFxMbBA5mMxametN_nsTtwpQ",authDomain:"osm-taktik.firebaseapp.com",projectId:"osm-taktik",storageBucket:"osm-taktik.firebasestorage.app",messagingSenderId:"479509382702",appId:"1:479509382702:web:7e79cf8f8cf557e3d581bf"};
+const ADMIN_EMAIL="akkurthasan2779@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let currentUser=null,stopRecords=null;
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("authMessage").textContent="Giriş yapılamadı: "+e.message}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+ currentUser=u;
+ $("loggedOut").classList.toggle("hidden",!!u);
+ $("loggedIn").classList.toggle("hidden",!u);
+ $("appArea").classList.toggle("hidden",!u);
+ if(stopRecords){stopRecords();stopRecords=null}
+ if(!u)return;
+ if((u.email||"").toLowerCase()!==ADMIN_EMAIL){
+  $("authMessage").textContent="Bu sayfa yalnızca yetkili yönetici hesabına açıktır.";
+  signOut(auth);return;
+ }
+ $("currentName").textContent=u.email;
+ const ref=collection(db,"users",u.uid,"personalTactics");
+ stopRecords=onSnapshot(query(ref,orderBy("createdAt","desc")),snap=>{
+  const box=$("records");box.innerHTML="";
+  if(snap.empty){box.innerHTML='<p class="notice">Henüz özel taktik kaydı yok.</p>';return}
+  snap.forEach(item=>{
+   const d=item.data(),card=document.createElement("article");card.className="card";
+   const title=document.createElement("b");title.textContent=(d.opponent||"Rakip belirtilmedi")+" • "+(d.formation||"Diziliş yok");
+   const meta=document.createElement("div");meta.className="small";meta.textContent=[d.venue,d.plan,d.result].filter(Boolean).join(" • ");
+   const body=document.createElement("p");body.textContent=
+    "RAKİP ALIŞKANLIKLARI\n"+(d.habits||"-")+
+    "\n\nKARŞI TAKTİK\n"+(d.recommendation||"-")+
+    "\n\nEK NOTLAR\n"+(d.notes||"-");
+   const del=document.createElement("button");del.className="danger";del.textContent="KAYDI SİL";
+   del.onclick=async()=>{if(confirm("Bu taktik kaydını silmek istiyor musun?")){try{await deleteDoc(doc(db,"users",u.uid,"personalTactics",item.id))}catch(e){alert("Silinemedi: "+e.message)}}};
+   card.append(title,meta,body,del);box.append(card);
+  });
+ },e=>$("records").textContent="Kayıtlar yüklenemedi: "+e.message);
+});
+$("saveBtn").onclick=async()=>{
+ if(!currentUser||(currentUser.email||"").toLowerCase()!==ADMIN_EMAIL)return;
+ const data={opponent:$("opponent").value.trim(),formation:$("formation").value,venue:$("venue").value,plan:$("plan").value,result:$("result").value.trim(),habits:$("habits").value.trim(),recommendation:$("recommendation").value.trim(),notes:$("notes").value.trim(),createdAt:serverTimestamp()};
+ if(!data.opponent&&!data.recommendation&&!data.habits){$("saveMessage").textContent="En azından rakip adı veya taktik analizi gir.";return}
+ try{
+  await addDoc(collection(db,"users",currentUser.uid,"personalTactics"),data);
+  $("saveMessage").textContent="Özel taktik arşivine kaydedildi.";
+  ["opponent","result","habits","recommendation","notes"].forEach(id=>$(id).value="");
+ }catch(e){$("saveMessage").textContent="Kayıt başarısız: "+e.message}
+};
+</script>
+</body>
+</html>

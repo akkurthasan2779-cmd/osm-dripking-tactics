@@ -141,27 +141,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <section class="page" id="page-personal">
       <div class="panel">
         <h2>HASAN’A ÖZEL TAKTİK MERKEZİ</h2>
-        <p class="notice">Bu alan yalnızca doğrulanmış yönetici hesabına açıktır. Kişisel maç raporlarını ve taktik analizlerini burada saklayabilirsin.</p>
-        <label>Rakip takım / menajer</label><input id="personalOpponent" maxlength="100" placeholder="Rakip takım veya menajer">
+        <p class="notice">Bu bölüm yalnızca doğrulanmış yönetici hesabına açıktır. Maçları sayısal ve taktik bilgilerle kaydet; maç raporu yazmana gerek yok.</p>
+        <h3>1. Maç Geçmişine Kayıt</h3>
+        <label>Rakip menajer adı</label><input id="histManager" maxlength="100" placeholder="Rakip menajerin OSM adı">
         <div class="row">
-          <div><label>Rakip dizilişi</label><select id="personalFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>Diğer / bilinmiyor</option></select></div>
-          <div><label>Maç yeri</label><select id="personalVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select></div>
+          <div><label>Rakibin dizilişi</label><select id="histOpponentFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>Diğer / bilinmiyor</option></select></div>
+          <div><label>Rakibin oyun planı</label><select id="histOpponentPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option><option>Bilinmiyor</option></select></div>
+        </div>
+        <label>Maç nerede oynandı?</label><select id="histVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select>
+        <div class="row">
+          <div><label>Senin dizilişin</label><select id="histOurFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option></select></div>
+          <div><label>Senin oyun planın</label><select id="histOurPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
         </div>
         <div class="row">
-          <div><label>Maç sonucu</label><input id="personalResult" maxlength="30" placeholder="Örn. 2-1 galibiyet"></div>
-          <div><label>Rakibin oyun planı</label><select id="personalPlan"><option>Bilinmiyor</option><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
+          <div><label>Baskı (0-100)</label><input id="histPress" type="number" min="0" max="100" placeholder="70"></div>
+          <div><label>Stil (0-100)</label><input id="histStyle" type="number" min="0" max="100" placeholder="65"></div>
+          <div><label>Tempo (0-100)</label><input id="histTempo" type="number" min="0" max="100" placeholder="75"></div>
         </div>
-        <label>Uygulanan taktik / kendi dizilişin</label><input id="personalOwnFormation" maxlength="80" placeholder="Örn. 4-3-3 A • Kanatları kullan">
         <div class="row">
-          <div><label>Baskı (0-100)</label><input id="personalPress" type="number" min="0" max="100" placeholder="70"></div>
-          <div><label>Stil (0-100)</label><input id="personalStyle" type="number" min="0" max="100" placeholder="65"></div>
-          <div><label>Tempo (0-100)</label><input id="personalTempo" type="number" min="0" max="100" placeholder="75"></div>
+          <div><label>Attığın gol</label><input id="histGoalsFor" type="number" min="0" max="30" placeholder="Örn. 2"></div>
+          <div><label>Yediğin gol</label><input id="histGoalsAgainst" type="number" min="0" max="30" placeholder="Örn. 1"></div>
         </div>
-        <label>Maç raporu ve analiz notları</label><textarea id="personalNotes" maxlength="5000" rows="5" placeholder="Rakibin önceki maçları, diziliş değişimleri, güçlü/zayıf yönleri, maç içi gözlemler..."></textarea>
-        <button id="savePersonalBtn">ANALİZİ KİŞİSEL ARŞİVİME KAYDET</button>
-        <div id="personalMessage" class="notice" aria-live="polite"></div>
+        <div id="histDerivedResult" class="notice">Skoru girince maç sonucu otomatik belirlenecek.</div>
+        <button id="saveHistoryBtn">MAÇI GEÇMİŞİME KAYDET</button>
+        <div id="historyMessage" class="notice" aria-live="polite"></div>
       </div>
-      <div class="panel"><h2>KİŞİSEL TAKTİK VE MAÇ ARŞİVİ</h2><div id="personalList">Kişisel kayıtlar yükleniyor...</div></div>
+      <div class="panel">
+        <h3>2. Yeni Maç İçin Bana Özel Taktik</h3>
+        <p class="notice">Rakibin bilgilerini gir. Sistem aynı menajere ve benzer taktiklere karşı kaydettiğin sonuçları karşılaştıracak.</p>
+        <label>Rakip menajer adı</label><input id="requestManager" maxlength="100" placeholder="Rakip menajerin OSM adı">
+        <div class="row">
+          <div><label>Rakibin dizilişi</label><select id="requestFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>Diğer / bilinmiyor</option></select></div>
+          <div><label>Rakibin oyun planı</label><select id="requestPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option><option>Bilinmiyor</option></select></div>
+        </div>
+        <label>Maç nerede oynanacak?</label><select id="requestVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select>
+        <button id="requestTacticBtn">GEÇMİŞİME GÖRE TAKTİK HAZIRLA</button>
+        <div id="personalRecommendation" class="card hidden" aria-live="polite"></div>
+      </div>
+      <div class="panel"><h3>Kişisel Maç Geçmişim</h3><div id="personalList">Kişisel maç geçmişi yükleniyor...</div></div>
     </section>
 
     <section class="page" id="page-admin">
@@ -180,7 +197,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,deleteDoc,doc,serverTimestamp,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Firebase ayarlarında apiKey alanına kendi mevcut index.html dosyandaki API anahtarını yapıştır. */
 const firebaseConfig = {
@@ -260,45 +277,99 @@ onAuthStateChanged(auth,user=>{
 });
 
 function startPersonalListener(user){
-  const personalRef=collection(db,"users",user.uid,"personalTactics");
-  const personalQuery=query(personalRef,orderBy("createdAt","desc"));
-  stopPersonal=onSnapshot(personalQuery,snap=>{
+  const historyRef=collection(db,"users",user.uid,"matchHistory");
+  const historyQuery=query(historyRef,orderBy("createdAt","desc"));
+  stopPersonal=onSnapshot(historyQuery,snap=>{
     const list=$("personalList"); list.innerHTML="";
-    if(snap.empty){list.textContent="Henüz kişisel kayıt yok. İlk maç analizini yukarıdan ekleyebilirsin.";return;}
+    if(snap.empty){list.textContent="Henüz maç kaydı yok. İlk maçını yukarıdaki formdan kaydedebilirsin.";return;}
     snap.forEach(record=>{
       const d=record.data(), card=document.createElement("div"); card.className="card";
-      const title=document.createElement("b"); title.textContent=(d.opponent||"Rakip belirtilmedi")+" • "+(d.result||"Sonuç girilmedi");
+      const title=document.createElement("b"); title.textContent=(d.opponentManager||"Rakip belirtilmedi")+" • "+(d.result||"Sonuç yok")+` (${d.goalsFor??"-"}-${d.goalsAgainst??"-"})`;
       const meta=document.createElement("div"); meta.className="small";
-      meta.textContent=[d.opponentFormation,d.venue,d.ownFormation,d.opponentPlan].filter(Boolean).join(" • ");
-      const settings=document.createElement("div"); settings.className="tactictext";
-      settings.textContent=`Baskı: ${d.press??"-"} | Stil: ${d.style??"-"} | Tempo: ${d.tempo??"-"}`;
-      const notes=document.createElement("p"); notes.className="tactictext"; notes.textContent=d.notes||"Not eklenmedi.";
-      const del=document.createElement("button"); del.className="danger"; del.textContent="KİŞİSEL KAYDI SİL";
-      del.onclick=async()=>{if(confirm("Bu kişisel analizi silmek istiyor musun?")){try{await deleteDoc(doc(db,"users",user.uid,"personalTactics",record.id));}catch(e){alert("Kayıt silinemedi: "+e.message);}}};
-      card.append(title,meta,settings,notes,del); list.append(card);
+      meta.textContent=["Rakip: "+(d.opponentFormation||"-"),d.opponentPlan||"",d.venue||""].filter(Boolean).join(" • ");
+      const own=document.createElement("div"); own.className="small";
+      own.textContent=`Sen: ${d.ourFormation||"-"} • ${d.ourPlan||"-"} • Baskı/Stil/Tempo: ${d.press??"-"}/${d.style??"-"}/${d.tempo??"-"}`;
+      const del=document.createElement("button"); del.className="danger"; del.textContent="MAÇ KAYDINI SİL";
+      del.onclick=async()=>{if(confirm("Bu maç kaydını silmek istiyor musun?")){try{await deleteDoc(doc(db,"users",user.uid,"matchHistory",record.id));}catch(e){alert("Kayıt silinemedi: "+e.message);}}};
+      card.append(title,meta,own,del); list.append(card);
     });
-  },err=>{$("personalList").textContent="Kişisel arşiv açılamadı: "+err.message;});
+  },err=>{$("personalList").textContent="Kişisel maç geçmişi açılamadı: "+err.message;});
 }
 
-$("savePersonalBtn").onclick=async()=>{
+function derivedResult(gf,ga){return gf>ga?"Galibiyet":gf<ga?"Mağlubiyet":"Beraberlik";}
+function updateDerivedResult(){
+  const a=$("histGoalsFor").value,b=$("histGoalsAgainst").value;
+  $("histDerivedResult").textContent=a!==""&&b!==""?`Otomatik maç sonucu: ${derivedResult(Number(a),Number(b))}`:"Skoru girince maç sonucu otomatik belirlenecek.";
+}
+["histGoalsFor","histGoalsAgainst"].forEach(id=>$(id).addEventListener("input",updateDerivedResult));
+
+$("saveHistoryBtn").onclick=async()=>{
   const user=currentUser;
-  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){$("personalMessage").textContent="Bu alan yalnızca doğrulanmış yönetici hesabına açıktır.";return;}
-  const opponent=$("personalOpponent").value.trim();
-  const press=$("personalPress").value===""?null:Number($("personalPress").value);
-  const style=$("personalStyle").value===""?null:Number($("personalStyle").value);
-  const tempo=$("personalTempo").value===""?null:Number($("personalTempo").value);
-  if(!opponent){$("personalMessage").textContent="Rakip takım veya menajer adını yaz.";return;}
-  if([press,style,tempo].some(n=>n!==null&&(!Number.isFinite(n)||n<0||n>100))){$("personalMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
+  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){$("historyMessage").textContent="Bu alan yalnızca doğrulanmış yönetici hesabına açıktır.";return;}
+  const opponentManager=$("histManager").value.trim();
+  const gf=$("histGoalsFor").value,ga=$("histGoalsAgainst").value;
+  const press=Number($("histPress").value),style=Number($("histStyle").value),tempo=Number($("histTempo").value);
+  if(!opponentManager){$("historyMessage").textContent="Rakip menajer adını yaz.";return;}
+  if(gf===""||ga===""){ $("historyMessage").textContent="Attığın ve yediğin gol sayılarını gir.";return; }
+  if(!Number.isInteger(Number(gf))||!Number.isInteger(Number(ga))||Number(gf)<0||Number(ga)<0||Number(gf)>30||Number(ga)>30){$("historyMessage").textContent="Gol sayıları 0-30 arasında tam sayı olmalı.";return;}
+  if([press,style,tempo].some(n=>!Number.isFinite(n)||n<0||n>100)){$("historyMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
   try{
-    await addDoc(collection(db,"users",user.uid,"personalTactics"),{
-      opponent,opponentFormation:$("personalFormation").value,venue:$("personalVenue").value,
-      result:$("personalResult").value.trim(),opponentPlan:$("personalPlan").value,
-      ownFormation:$("personalOwnFormation").value.trim(),press,style,tempo,
-      notes:$("personalNotes").value.trim(),createdAt:serverTimestamp()
+    await addDoc(collection(db,"users",user.uid,"matchHistory"),{
+      opponentManager,opponentFormation:$("histOpponentFormation").value,opponentPlan:$("histOpponentPlan").value,
+      venue:$("histVenue").value,ourFormation:$("histOurFormation").value,ourPlan:$("histOurPlan").value,
+      press,style,tempo,goalsFor:Number(gf),goalsAgainst:Number(ga),result:derivedResult(Number(gf),Number(ga)),createdAt:serverTimestamp()
     });
-    $("personalMessage").textContent="Analiz kişisel arşivine kaydedildi.";
-    ["personalOpponent","personalResult","personalOwnFormation","personalPress","personalStyle","personalTempo","personalNotes"].forEach(id=>$(id).value="");
-  }catch(e){$("personalMessage").textContent="Kayıt başarısız: "+e.message;}
+    $("historyMessage").textContent="Maç geçmişine kaydedildi. Bu kayıt sonraki taktik analizlerinde kullanılacak.";
+    ["histManager","histPress","histStyle","histTempo","histGoalsFor","histGoalsAgainst"].forEach(id=>$(id).value="");
+    updateDerivedResult();
+  }catch(e){$("historyMessage").textContent="Kayıt başarısız: "+e.message;}
+};
+
+$("requestTacticBtn").onclick=async()=>{
+  const user=currentUser;
+  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){return;}
+  const manager=$("requestManager").value.trim();
+  if(!manager){$("personalRecommendation").classList.remove("hidden");$("personalRecommendation").textContent="Rakip menajer adını gir.";return;}
+  const out=$("personalRecommendation");out.classList.remove("hidden");out.textContent="Maç geçmişin taranıyor...";
+  try{
+    const snap=await getDocs(query(collection(db,"users",user.uid,"matchHistory"),orderBy("createdAt","desc")));
+    const records=snap.docs.map(x=>x.data());
+    const formation=$("requestFormation").value,plan=$("requestPlan").value,venue=$("requestVenue").value;
+    const norm=x=>(x||"").trim().toLocaleLowerCase("tr-TR");
+    const ranked=records.map(r=>{
+      let score=0;
+      if(norm(r.opponentManager)===norm(manager))score+=8;
+      if(r.opponentFormation===formation)score+=4;
+      if(plan!=="Bilinmiyor"&&r.opponentPlan===plan)score+=3;
+      if(r.venue===venue)score+=1;
+      const outcome=r.result==="Galibiyet"?3:r.result==="Beraberlik"?1:0;
+      return {r,score,outcome};
+    }).filter(x=>x.score>=4).sort((a,b)=>(b.score+b.outcome)-(a.score+a.outcome));
+    const exact=ranked.filter(x=>norm(x.r.opponentManager)===norm(manager));
+    const sample=ranked.length?ranked:records.filter(r=>r.opponentFormation===formation);
+    if(!sample.length){out.textContent=`Henüz bu rakibe veya benzer oyun tarzına ait yeterli kayıt bulunamadı. Kayıtlı toplam maç: ${records.length}. Önce birkaç maç sonucu ekle; sistem daha sonra karşılaştırma yapabilecek.`;return;}
+    const wins=sample.filter(x=>(x.r||x).result==="Galibiyet").length;
+    const draws=sample.filter(x=>(x.r||x).result==="Beraberlik").length;
+    const losses=sample.filter(x=>(x.r||x).result==="Mağlubiyet").length;
+    const best=sample.slice().sort((a,b)=>{
+      const ar=a.r||a,br=b.r||b;
+      const val=x=>x.result==="Galibiyet"?3:x.result==="Beraberlik"?1:0;
+      return val(br)-val(ar);
+    })[0];
+    const d=best.r||best;
+    const summary=`Analiz edilen kayıt: ${sample.length} • Galibiyet: ${wins} • Beraberlik: ${draws} • Mağlubiyet: ${losses}`;
+    const similarity=exact.length?`Aynı menajere ait ${exact.length} kayıt bulundu.`:`Aynı menajere ait kayıt yok; benzer diziliş/oyun planı kayıtları kullanıldı.`;
+    out.textContent=`${similarity}
+${summary}
+
+GEÇMİŞTE EN İYİ SONUÇ VEREN TAKTİK
+Diziliş: ${d.ourFormation||"Kayıt yok"}
+Oyun planı: ${d.ourPlan||"Kayıt yok"}
+Baskı: ${d.press??"-"} • Stil: ${d.style??"-"} • Tempo: ${d.tempo??"-"}
+Geçmiş skor: ${d.goalsFor??"-"}-${d.goalsAgainst??"-"} (${d.result||""})
+
+Bu öneri yalnızca kaydettiğin maç verilerine dayanır. Rakip taktik değiştirebilir; galibiyet garantisi değildir.`;
+  }catch(e){out.textContent="Geçmiş analiz edilemedi: "+e.message;}
 };
 
 document.querySelectorAll("nav button[data-page]").forEach(btn=>{

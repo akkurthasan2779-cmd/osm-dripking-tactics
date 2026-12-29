@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
           <option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option>
           <option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option>
           <option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option>
-          <option>5-4-1 A</option><option>5-4-1 B</option>
+          <option>5-4-1 A</option><option>5-4-1 B</option><option>5-3-1-1</option><option>6-3-1</option>
         </select>
         <div class="row">
           <div><label>Maç nerede?</label><select id="venue"><option>İç saha</option><option>Deplasman</option></select></div>
@@ -125,7 +125,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <h2>Üyeler Arası Taktik Paylaşımı</h2>
         <label>Taktik başlığı</label><input id="tacticTitle" placeholder="Örn. 4-3-3 A deplasman taktiği">
         <div class="row">
-          <div><label>Diziliş</label><select id="tacticFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1 A</option><option>5-4-1 B</option></select></div>
+          <div><label>Diziliş</label><select id="tacticFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1 A</option><option>5-4-1 B</option><option>5-3-1-1</option><option>6-3-1</option></select></div>
           <div><label>Oyun planı</label><select id="tacticPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
         </div>
         <label>Baskı / Stil / Tempo</label><div class="row">
@@ -146,12 +146,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <h3>1. Maç Geçmişine Kayıt</h3>
         <label>Rakip menajer adı (isteğe bağlı)</label><input id="histManager" maxlength="100" placeholder="İstersen rakip menajerin OSM adını yaz">
         <div class="row">
-          <div><label>Rakibin dizilişi</label><select id="histOpponentFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>5-4-1 A</option><option>5-4-1 B</option><option>Diğer / bilinmiyor</option></select></div>
+          <div><label>Rakibin dizilişi</label><select id="histOpponentFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>5-4-1 A</option><option>5-4-1 B</option><option>5-3-1-1</option><option>6-3-1</option><option>Diğer / bilinmiyor</option></select></div>
           <div><label>Rakibin oyun planı</label><select id="histOpponentPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option><option>Bilinmiyor</option></select></div>
         </div>
         <label>Maç nerede oynandı?</label><select id="histVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select>
         <div class="row">
-          <div><label>Senin dizilişin</label><select id="histOurFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1 A</option><option>5-4-1 B</option></select></div>
+          <div><label>Senin dizilişin</label><select id="histOurFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-4-1 A</option><option>5-4-1 B</option><option>5-3-1-1</option><option>6-3-1</option></select></div>
           <div><label>Senin oyun planın</label><select id="histOurPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option></select></div>
         </div>
         <div class="row">
@@ -172,7 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
         <p class="notice">Rakibin bilgilerini gir. Sistem aynı menajere ve benzer taktiklere karşı kaydettiğin sonuçları karşılaştıracak.</p>
         <label>Rakip menajer adı (isteğe bağlı)</label><input id="requestManager" maxlength="100" placeholder="İstersen rakip menajerin OSM adını yaz">
         <div class="row">
-          <div><label>Rakibin dizilişi</label><select id="requestFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>5-4-1 A</option><option>5-4-1 B</option><option>Diğer / bilinmiyor</option></select></div>
+          <div><label>Rakibin dizilişi</label><select id="requestFormation"><option>4-3-3 A</option><option>4-3-3 B</option><option>4-4-2 A</option><option>4-4-2 B</option><option>4-5-1</option><option>4-2-3-1</option><option>3-4-3 A</option><option>3-5-2</option><option>5-3-2</option><option>5-2-3 A</option><option>5-2-3 B</option><option>5-3-3</option><option>5-4-1 A</option><option>5-4-1 B</option><option>5-3-1-1</option><option>6-3-1</option><option>Diğer / bilinmiyor</option></select></div>
           <div><label>Rakibin oyun planı</label><select id="requestPlan"><option>Kanatları kullan</option><option>Paslı oyun</option><option>Kontra atak</option><option>Kaleyi görünce vur</option><option>Uzun top</option><option>Bilinmiyor</option></select></div>
         </div>
         <label>Maç nerede oynanacak?</label><select id="requestVenue"><option>İç saha</option><option>Deplasman</option><option>Nötr saha</option></select>
@@ -389,7 +389,7 @@ $("publishBtn").onclick=async()=>{
 $("counterBtn").onclick=()=>{
   const opp=$("opponent").value, venue=$("venue").value, strength=$("strength").value, ref=$("referee").value;
   let formation="4-3-3 A", plan="Kanatları kullan", press=70, style=65, tempo=75, marking="Alan markajı", offside="Kapalı";
-  if(strength==="weak" || ["5-3-2","5-2-3 A","5-2-3 B","5-4-1 A","5-4-1 B"].includes(opp)){formation="4-5-1";plan="Kontra atak";press=35;style=30;tempo=65;marking="Alan markajı";}
+  if(strength==="weak" || ["5-3-2","5-2-3 A","5-2-3 B","5-4-1 A","5-4-1 B","5-3-1-1","6-3-1"].includes(opp)){formation="4-5-1";plan="Kontra atak";press=35;style=30;tempo=65;marking="Alan markajı";}
   if(["4-5-1","4-2-3-1"].includes(opp)){formation="4-3-3 A";plan="Kanatları kullan";press=72;style=68;tempo=76;}
   if(venue==="Deplasman" && strength==="equal"){press-=5;tempo-=3;}
   if(ref==="Kırmızı"){press=Math.min(press,60);}
@@ -404,7 +404,9 @@ const ready=[
 ["4-4-2 B • Pas","4-4-2 B","Paslı oyun","65 / 55 / 70","Forvet hücum • Orta saha destek • Defans geride"],
 ["4-2-3-1 • Kontrollü","4-2-3-1","Paslı oyun","60 / 45 / 65","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
 ["5-4-1 A • Savunma ve kontra","5-4-1 A","Kontra atak","35 / 30 / 65","Forvet kontra • Orta saha savunmaya destek • Defans geride"],
-["5-4-1 B • Kontrollü savunma","5-4-1 B","Paslı oyun","40 / 35 / 60","Forvet destek • Orta saha pozisyonunu koru • Defans geride"]
+["5-4-1 B • Kontrollü savunma","5-4-1 B","Paslı oyun","40 / 35 / 60","Forvet destek • Orta saha pozisyonunu koru • Defans geride"],
+["5-3-1-1 • Kompakt kontra","5-3-1-1","Kontra atak","35 / 30 / 65","Forvet kontra • Orta saha savunmaya destek • Defans geride"],
+["6-3-1 • Derin savunma","6-3-1","Kontra atak","30 / 25 / 60","Forvet kontra • Orta saha savunmaya destek • Defans geride"]
 ];
 ready.forEach(x=>{
   const c=document.createElement("div");c.className="card";

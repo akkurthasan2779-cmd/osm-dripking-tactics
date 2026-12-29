@@ -297,4 +297,156 @@ onAuthStateChanged(auth,user=>{
 });
 
 function startPersonalListener(user){
-  const historyRef=collection(db,"user
+  const historyRef=collection(db,"users",user.uid,"matchHistory");
+  const historyQuery=query(historyRef,orderBy("createdAt","desc"));
+  stopPersonal=onSnapshot(historyQuery,snap=>{
+    const list=$("personalList"); list.innerHTML="";
+    if(snap.empty){list.textContent="Henüz maç kaydı yok. İlk maçını yukarıdaki formdan kaydedebilirsin.";return;}
+    snap.forEach(record=>{
+      const d=record.data(), card=document.createElement("div"); card.className="card";
+      const title=document.createElement("b"); title.textContent=(d.opponentManager||"Rakip belirtilmedi")+" • "+(d.result||"Sonuç yok")+` (${d.goalsFor??"-"}-${d.goalsAgainst??"-"})`;
+      const meta=document.createElement("div"); meta.className="small";
+      meta.textContent=["Rakip: "+(d.opponentFormation||"-"),d.opponentPlan||"",d.venue||""].filter(Boolean).join(" • ");
+      const own=document.createElement("div"); own.className="small";
+      own.textContent=`Sen: ${d.ourFormation||"-"} • ${d.ourPlan||"-"} • Baskı/Stil/Tempo: ${d.press??"-"}/${d.style??"-"}/${d.tempo??"-"}`;
+      const del=document.createElement("button"); del.className="danger"; del.textContent="MAÇ KAYDINI SİL";
+      del.onclick=async()=>{if(confirm("Bu maç kaydını silmek istiyor musun?")){try{await deleteDoc(doc(db,"users",user.uid,"matchHistory",record.id));}catch(e){alert("Kayıt silinemedi: "+e.message);}}};
+      card.append(title,meta,own,del); list.append(card);
+    });
+  },err=>{$("personalList").textContent="Kişisel maç geçmişi açılamadı: "+err.message;});
+}
+
+function derivedResult(gf,ga){return gf>ga?"Galibiyet":gf<ga?"Mağlubiyet":"Beraberlik";}
+function updateDerivedResult(){
+  const a=$("histGoalsFor").value,b=$("histGoalsAgainst").value;
+  $("histDerivedResult").textContent=a!==""&&b!==""?`Otomatik maç sonucu: ${derivedResult(Number(a),Number(b))}`:"Skoru girince maç sonucu otomatik belirlenecek.";
+}
+["histGoalsFor","histGoalsAgainst"].forEach(id=>$(id).addEventListener("input",updateDerivedResult));
+
+$("saveHistoryBtn").onclick=async()=>{
+  const user=currentUser;
+  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){$("historyMessage").textContent="Bu alan yalnızca doğrulanmış yönetici hesabına açıktır.";return;}
+  const opponentManager=$("histManager").value.trim();
+  const gf=$("histGoalsFor").value,ga=$("histGoalsAgainst").value;
+  const press=Number($("histPress").value),style=Number($("histStyle").value),tempo=Number($("histTempo").value);
+  if(gf===""||ga===""){ $("historyMessage").textContent="Attığın ve yediğin gol sayılarını gir.";return; }
+  if(!Number.isInteger(Number(gf))||!Number.isInteger(Number(ga))||Number(gf)<0||Number(ga)<0||Number(gf)>30||Number(ga)>30){$("historyMessage").textContent="Gol sayıları 0-30 arasında tam sayı olmalı.";return;}
+  if([press,style,tempo].some(n=>!Number.isFinite(n)||n<0||n>100)){$("historyMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
+  try{
+    await addDoc(collection(db,"users",user.uid,"matchHistory"),{
+      opponentManager,opponentFormation:$("histOpponentFormation").value,opponentPlan:$("histOpponentPlan").value,
+      venue:$("histVenue").value,ourFormation:$("histOurFormation").value,ourPlan:$("histOurPlan").value,
+      press,style,tempo,goalsFor:Number(gf),goalsAgainst:Number(ga),result:derivedResult(Number(gf),Number(ga)),createdAt:serverTimestamp()
+    });
+    $("historyMessage").textContent="Maç geçmişine kaydedildi. Bu kayıt sonraki taktik analizlerinde kullanılacak.";
+    ["histManager","histPress","histStyle","histTempo","histGoalsFor","histGoalsAgainst"].forEach(id=>$(id).value="");
+    updateDerivedResult();
+  }catch(e){$("historyMessage").textContent="Kayıt başarısız: "+e.message;}
+};
+
+$("requestTacticBtn").onclick=async()=>{
+  const user=currentUser;
+  if(!user || (user.email||"").toLowerCase()!==ADMIN_EMAIL || user.emailVerified!==true){return;}
+  const manager=$("requestManager").value.trim();
+  const out=$("personalRecommendation");out.classList.remove("hidden");out.textContent="Maç geçmişin taranıyor...";
+  try{
+    const snap=await getDocs(query(collection(db,"users",user.uid,"matchHistory"),orderBy("createdAt","desc")));
+    const records=snap.docs.map(x=>x.data());
+    const formation=$("requestFormation").value,plan=$("requestPlan").value,venue=$("requestVenue").value;
+    const norm=x=>(x||"").trim().toLocaleLowerCase("tr-TR");
+    const ranked=records.map(r=>{
+      let score=0;
+      if(manager && norm(r.opponentManager)===norm(manager))score+=8;
+      if(r.opponentFormation===formation)score+=4;
+      if(plan!=="Bilinmiyor"&&r.opponentPlan===plan)score+=3;
+      if(r.venue===venue)score+=1;
+      const outcome=r.result==="Galibiyet"?3:r.result==="Beraberlik"?1:0;
+      return {r,score,outcome};
+    }).filter(x=>x.score>=4).sort((a,b)=>(b.score+b.outcome)-(a.score+a.outcome));
+    const exact=manager?ranked.filter(x=>norm(x.r.opponentManager)===norm(manager)):[];
+    const sample=ranked.length?ranked:records.filter(r=>r.opponentFormation===formation);
+    if(!sample.length){out.textContent=`Henüz bu rakibe veya benzer oyun tarzına ait yeterli kayıt bulunamadı. Kayıtlı toplam maç: ${records.length}. Önce birkaç maç sonucu ekle; sistem daha sonra karşılaştırma yapabilecek.`;return;}
+    const wins=sample.filter(x=>(x.r||x).result==="Galibiyet").length;
+    const draws=sample.filter(x=>(x.r||x).result==="Beraberlik").length;
+    const losses=sample.filter(x=>(x.r||x).result==="Mağlubiyet").length;
+    const best=sample.slice().sort((a,b)=>{
+      const ar=a.r||a,br=b.r||b;
+      const val=x=>x.result==="Galibiyet"?3:x.result==="Beraberlik"?1:0;
+      return val(br)-val(ar);
+    })[0];
+    const d=best.r||best;
+    const summary=`Analiz edilen kayıt: ${sample.length} • Galibiyet: ${wins} • Beraberlik: ${draws} • Mağlubiyet: ${losses}`;
+    const similarity=manager?(exact.length?`Aynı menajere ait ${exact.length} kayıt bulundu.`:`Aynı menajere ait kayıt yok; benzer diziliş/oyun planı kayıtları kullanıldı.`):`Menajer adı girilmedi; benzer diziliş/oyun planı kayıtları kullanıldı.`;
+    out.textContent=`${similarity}\n${summary}\n\nGEÇMİŞTE EN İYİ SONUÇ VEREN TAKTİK\nDiziliş: ${d.ourFormation||"Kayıt yok"}\nOyun planı: ${d.ourPlan||"Kayıt yok"}\nBaskı: ${d.press??"-"} • Stil: ${d.style??"-"} • Tempo: ${d.tempo??"-"}\nGeçmiş skor: ${d.goalsFor??"-"}-${d.goalsAgainst??"-"} (${d.result||""})\n\nBu öneri yalnızca kaydettiğin maç verilerine dayanır. Rakip taktik değiştirebilir; galibiyet garantisi değildir.`;
+  }catch(e){out.textContent="Geçmiş analiz edilemedi: "+e.message;}
+};
+
+document.querySelectorAll("nav button[data-page]").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");$("page-"+btn.dataset.page).classList.add("active");
+  };
+});
+
+$("publishBtn").onclick=async()=>{
+  if(!currentUser){$("publishMessage").textContent="Önce giriş yap.";return;}
+  const title=$("tacticTitle").value.trim();
+  const press=Number($("tacticPress").value), style=Number($("tacticStyle").value), tempo=Number($("tacticTempo").value);
+  if(!title){$("publishMessage").textContent="Taktik başlığını yaz.";return;}
+  if([press,style,tempo].some(n=>!Number.isFinite(n)||n<0||n>100)){$("publishMessage").textContent="Baskı, stil ve tempo 0-100 arasında olmalı.";return;}
+  try{
+    await addDoc(collection(db,"tactics"),{
+      title,formation:$("tacticFormation").value,plan:$("tacticPlan").value,
+      press,style,tempo,notes:$("tacticNotes").value.trim(),
+      authorUid:currentUser.uid,authorName:currentUser.email,createdAt:serverTimestamp()
+    });
+    $("publishMessage").textContent="Taktiğin tüm üyelerle paylaşıldı.";
+    ["tacticTitle","tacticPress","tacticStyle","tacticTempo","tacticNotes"].forEach(id=>$(id).value="");
+  }catch(e){$("publishMessage").textContent="Paylaşım hatası: "+e.message;}
+};
+
+$("counterBtn").onclick=()=>{
+  const opp=$("opponent").value, venue=$("venue").value, strength=$("strength").value, ref=$("referee").value;
+  let formation="4-3-3 A", plan="Kanatları kullan", press=70, style=65, tempo=75, marking="Alan markajı", offside="Kapalı";
+  if(strength==="weak" || ["5-3-2","5-2-3 A","5-2-3 B","5-4-1 A","5-4-1 B","5-3-1-1","6-3-1"].includes(opp)){formation="4-5-1";plan="Kontra atak";press=35;style=30;tempo=65;marking="Alan markajı";}
+  if(["4-5-1","4-2-3-1"].includes(opp)){formation="4-3-3 A";plan="Kanatları kullan";press=72;style=68;tempo=76;}
+  if(venue==="Deplasman" && strength==="equal"){press-=5;tempo-=3;}
+  if(ref==="Kırmızı"){press=Math.min(press,60);}
+  if(ref==="Sarı"){press=Math.min(press,65);}
+  $("counterResult").classList.remove("hidden");
+  $("counterResult").textContent=`Önerilen diziliş: ${formation}\nOyun planı: ${plan}\nBaskı: ${press} | Stil: ${style} | Tempo: ${tempo}\nMarkaj: ${marking} | Ofsayt: ${offside}\nForvet: Hücum | Orta saha: Pozisyonunu koru | Defans: Geride kal\nMüdahale: ${ref==="Kırmızı"?"Dikkatli":ref==="Sarı"?"Normal":"Agresif değerlendirilebilir"}`;
+};
+
+const ready=[
+["4-3-3 A • Kanat","4-3-3 A","Kanatları kullan","70 / 65 / 75","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+["4-5-1 • Kontra","4-5-1","Kontra atak","35 / 30 / 65","Forvet yalnız hücum • Orta saha destek • Defans geride"],
+["4-4-2 B • Pas","4-4-2 B","Paslı oyun","65 / 55 / 70","Forvet hücum • Orta saha destek • Defans geride"],
+["4-2-3-1 • Kontrollü","4-2-3-1","Paslı oyun","60 / 45 / 65","Forvet hücum • Orta saha pozisyonunu koru • Defans geride"],
+["5-4-1 A • Savunma ve kontra","5-4-1 A","Kontra atak","35 / 30 / 65","Forvet kontra • Orta saha savunmaya destek • Defans geride"],
+["5-4-1 B • Kontrollü savunma","5-4-1 B","Paslı oyun","40 / 35 / 60","Forvet destek • Orta saha pozisyonunu koru • Defans geride"],
+["5-3-1-1 • Kompakt kontra","5-3-1-1","Kontra atak","35 / 30 / 65","Forvet kontra • Orta saha savunmaya destek • Defans geride"],
+["6-3-1 • Derin savunma","6-3-1","Kontra atak","30 / 25 / 60","Forvet kontra • Orta saha savunmaya destek • Defans geride"]
+];
+ready.forEach(x=>{
+  const c=document.createElement("div");c.className="card";
+  const b=document.createElement("b");b.textContent=x[0];
+  const p=document.createElement("div");p.className="tactictext";p.textContent=`Diziliş: ${x[1]}\nPlan: ${x[2]}\nBaskı / Stil / Tempo: ${x[3]}\n${x[4]}`;
+  c.append(b,p);$("readyList").append(c);
+});
+
+$("scoutBtn").onclick=()=>{
+  const name=$("playerName").value.trim(), pos=$("playerPos").value, power=Number($("playerPower").value), age=Number($("playerAge").value);
+  if(!name||!power||!age){$("scoutResult").textContent="Oyuncu adı, güç ve yaş bilgilerini doldur.";return;}
+  let verdict=power>=95?"Çok güçlü aday":power>=85?"İyi seviyede":power>=75?"Geliştirilebilir":"Düşük güç seviyesi";
+  if(age<=23)verdict+=" • Genç oyuncu avantajı";
+  $("scoutResult").textContent=`${name} (${pos}) — ${power} güç, ${age} yaş. Değerlendirme: ${verdict}.`;
+};
+
+const players=["Hasan Akkurt 27","ozgurrtekinnn","Ozi16","VeyselAcar1907","ҜIMSΞ GФЯMΞDΞИ","Taçsızkral1995","Senol3407","Runner11","CAKIROGLU 27","Brf532","Can0778","R4MOO","SKPrometheusQQ","Muhammedaltn01","Uğur Akbulutt","Ferhat6327","ERDOĞAN FK55","RİCARDO BATU","Emre Ertuğrul 42"];
+players.forEach(name=>{const d=document.createElement("div");d.className="card";d.textContent="⚽ "+name;$("teamList").append(d);});
+
+$("openUsersBtn").onclick=()=>window.open("https://console.firebase.google.com/project/osm-taktik/authentication/users","_blank");
+</script>
+</body>
+</html>
